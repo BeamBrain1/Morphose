@@ -45,37 +45,37 @@ weight = 1
 
 [node name="WarpPoint" parent="ActiveObjects" parent_id_path=PackedInt32Array(664758579) index="0" unique_id=1169441803 instance=ExtResource("3_50een")]
 position = Vector2(16, 16)
-destination_map = "FactoryBootstrapRoom"
+destination_map = "Factory/FactoryBootstrapRoom"
 destination_tile = Vector2(-15, 3)
 
 [node name="WarpPoint2" parent="ActiveObjects" parent_id_path=PackedInt32Array(664758579) index="1" unique_id=2032586679 instance=ExtResource("3_50een")]
 position = Vector2(368, -32)
-destination_map = "FactoryHalls2"
+destination_map = "Factory/FactoryHalls2"
 destination_tile = Vector2(23, 9)
 
 [node name="WarpPoint3" parent="ActiveObjects" parent_id_path=PackedInt32Array(664758579) index="2" unique_id=1124189087 instance=ExtResource("3_50een")]
 position = Vector2(208, 160)
-destination_map = "FactoryVats"
+destination_map = "Factory/FactoryVats"
 destination_tile = Vector2(-1, 0)
 
 [node name="WarpPoint4" parent="ActiveObjects" parent_id_path=PackedInt32Array(664758579) index="3" unique_id=187434199 instance=ExtResource("3_50een")]
 position = Vector2(320, 160)
-destination_map = "FactoryVats"
+destination_map = "Factory/FactoryVats"
 destination_tile = Vector2(18, 0)
 
 [node name="WarpPoint5" parent="ActiveObjects" parent_id_path=PackedInt32Array(664758579) index="4" unique_id=2073295672 instance=ExtResource("3_50een")]
 position = Vector2(336, 16)
-destination_map = "FactoryPens"
+destination_map = "Factory/FactoryPens"
 destination_tile = Vector2(15, 4)
 
 [node name="WarpPoint6" parent="ActiveObjects" parent_id_path=PackedInt32Array(664758579) index="5" unique_id=307713665 instance=ExtResource("3_50een")]
 position = Vector2(288, 112)
-destination_map = "FactoryWorkerQuarters"
+destination_map = "Factory/FactoryWorkerQuarters"
 destination_tile = Vector2(1, 9)
 
 [node name="WarpPoint7" parent="ActiveObjects" parent_id_path=PackedInt32Array(664758579) index="6" unique_id=963141412 instance=ExtResource("3_50een")]
 position = Vector2(336, 64)
-destination_map = "FactoryWorkerQuarters"
+destination_map = "Factory/FactoryWorkerQuarters"
 destination_tile = Vector2(15, 7)
 
 [node name="GatekeeperWorkerNPC" parent="ActiveObjects" parent_id_path=PackedInt32Array(664758579) index="7" unique_id=277077586 instance=ExtResource("6_gb5ik")]

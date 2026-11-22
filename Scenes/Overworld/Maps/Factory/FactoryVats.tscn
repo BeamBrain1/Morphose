@@ -25,12 +25,12 @@ weight = 1
 
 [node name="WarpPoint1" parent="ActiveObjects" parent_id_path=PackedInt32Array(664758579) index="0" unique_id=1169441803 instance=ExtResource("3_m27hs")]
 position = Vector2(-16, -16)
-destination_map = "FactoryHalls1"
+destination_map = "Factory/FactoryHalls1"
 destination_tile = Vector2(13, 9)
 
 [node name="WarpPoint2" parent="ActiveObjects" parent_id_path=PackedInt32Array(664758579) index="1" unique_id=1831835425 instance=ExtResource("3_m27hs")]
 position = Vector2(288, -16)
-destination_map = "FactoryHalls1"
+destination_map = "Factory/FactoryHalls1"
 destination_tile = Vector2(20, 9)
 
 [node name="TileMapLayerFactory" parent="TileMapLayersUpper" parent_id_path=PackedInt32Array(1884149053) index="0" unique_id=341831536 instance=ExtResource("3_r3eg8")]

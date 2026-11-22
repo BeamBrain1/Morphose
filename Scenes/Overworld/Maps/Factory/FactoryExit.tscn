@@ -13,7 +13,7 @@ tile_map_data = PackedByteArray("AADy/wIAAAACAAIAAADy/wMAAAACAAIAAADy/wQAAAACAAI
 
 [node name="WarpPoint" parent="ActiveObjects" parent_id_path=PackedInt32Array(664758579) index="0" unique_id=1169441803 instance=ExtResource("3_i84hm")]
 position = Vector2(0, 32)
-destination_map = "FactoryHalls2"
+destination_map = "Factory/FactoryHalls2"
 destination_tile = Vector2(11, -3)
 
 [node name="WarpPoint2" parent="ActiveObjects" parent_id_path=PackedInt32Array(664758579) index="1" unique_id=741767556 instance=ExtResource("3_i84hm")]

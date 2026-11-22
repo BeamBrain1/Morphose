@@ -23,8 +23,9 @@ func displayDialog(speaker: String, dialog: String) -> void:
 
 # Advance dialog in dialog box. If this function is called when dialog fully displayed, close dialog box
 func advanceDialog() -> void:
-	if $SpokenDialogBox.advanceDialog():
-		closeDialog()
+	if inDialog():		# Only advance the dialog if we're in a dialog
+		if $SpokenDialogBox.advanceDialog():
+			closeDialog()
 
 
 func closeDialog() -> void:
@@ -32,9 +33,13 @@ func closeDialog() -> void:
 	emit_signal("closed_dialog")
 
 
-func openMenu():
+func openMenu() -> void:
 	$OverworldMenu.open()
 
 
-func closeMenu():
+func closeMenu() -> void:
 	$OverworldMenu.close()
+
+
+func menuIsOpen() -> bool:
+	return $OverworldMenu.isOpen()

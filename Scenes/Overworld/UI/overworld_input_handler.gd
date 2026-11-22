@@ -1,11 +1,12 @@
 class_name OverworldInputHandler
 extends Node
 
+var controller: ControllerOverworld
+var script_handler: ScriptHandler
 var UI: OverworldUI
 var party_token: PartyToken
 
 enum CONTROL_MODE {NAVIGATE, CUTSCENE, MENU}
-var input_control_mode: CONTROL_MODE = CONTROL_MODE.NAVIGATE
 
 signal request_open_char_builder
 signal request_open_overworld_menu
@@ -21,9 +22,10 @@ func processInput() -> void:
 		if Input.is_action_just_pressed("overworld_interact"):
 			UI.advanceDialog()
 	else:
-		if input_control_mode == CONTROL_MODE.NAVIGATE:
+		if getControlMode() == CONTROL_MODE.NAVIGATE:
 			if Input.is_action_just_pressed("pause"):
-				emit_signal("request_open_overworld_menu")
+				emit_signal("request_open_char_builder")
+				#emit_signal("request_open_overworld_menu")
 			elif Input.is_action_pressed("up"):
 				party_token.attemptMoveTo(GlobalProgramData.DIRECTION.UP)
 			elif Input.is_action_pressed("down"):
@@ -34,10 +36,17 @@ func processInput() -> void:
 				party_token.attemptMoveTo(GlobalProgramData.DIRECTION.RIGHT)
 			elif Input.is_action_just_pressed("overworld_interact"):
 				party_token.attemptInteract()
-		elif input_control_mode == CONTROL_MODE.MENU:
+		elif getControlMode() == CONTROL_MODE.MENU:
 			if Input.is_action_just_pressed("pause"):
 				emit_signal("request_close_overworld_menu")
+		elif getControlMode() == CONTROL_MODE.CUTSCENE:
+			UI.advanceDialog()		# This is the only form of player input used by cutscenes
 
 
-func setControlMode(mode: CONTROL_MODE) -> void:
-	input_control_mode = mode
+func getControlMode() -> CONTROL_MODE:
+	if script_handler.isRunningScript() or controller.transitioningFromAnotherMap():
+		return CONTROL_MODE.CUTSCENE
+	elif UI.menuIsOpen():
+		return CONTROL_MODE.MENU
+	else:
+		return CONTROL_MODE.NAVIGATE

@@ -37,17 +37,17 @@ weight = 1
 
 [node name="WarpPoint" parent="ActiveObjects" unique_id=1169441803 instance=ExtResource("4_o4quv")]
 position = Vector2(224, -16)
-destination_map = "FactoryHalls2"
+destination_map = "Factory/FactoryHalls2"
 destination_tile = Vector2(19, 0)
 
 [node name="WarpPoint2" parent="ActiveObjects" unique_id=871344843 instance=ExtResource("4_o4quv")]
 position = Vector2(-48, 64)
-destination_map = "FactoryOverseerQuarters"
+destination_map = "Factory/FactoryOverseerQuarters"
 destination_tile = Vector2(3, 4)
 
 [node name="WarpPoint3" parent="ActiveObjects" unique_id=1307548684 instance=ExtResource("4_o4quv")]
 position = Vector2(224, 160)
-destination_map = "FactoryArmory"
+destination_map = "Factory/FactoryArmory"
 destination_tile = Vector2(14, 0)
 
 [node name="SecurityNPC1" parent="ActiveObjects" unique_id=277077586 instance=ExtResource("6_qa7qs")]

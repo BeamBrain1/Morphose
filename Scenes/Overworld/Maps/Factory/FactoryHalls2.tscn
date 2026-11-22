@@ -34,20 +34,20 @@ weight = 1
 
 [node name="WarpPoint" parent="ActiveObjects" parent_id_path=PackedInt32Array(664758579) index="0" unique_id=1169441803 instance=ExtResource("3_xnlce")]
 position = Vector2(368, 160)
-destination_map = "FactoryHalls1"
+destination_map = "Factory/FactoryHalls1"
 destination_tile = Vector2(23, -1)
 
 [node name="WarpPoint2" parent="ActiveObjects" parent_id_path=PackedInt32Array(664758579) index="1" unique_id=1103600505 instance=ExtResource("3_xnlce")]
 position = Vector2(304, 16)
-destination_map = "FactorySecurityQuarters"
+destination_map = "Factory/FactorySecurityQuarters"
 destination_tile = Vector2(14, 0)
 
 [node name="WarpPoint3" parent="ActiveObjects" parent_id_path=PackedInt32Array(664758579) index="2" unique_id=1396414228 instance=ExtResource("3_xnlce")]
 position = Vector2(16, 80)
-destination_map = "FactoryOverseerQuarters"
+destination_map = "Factory/FactoryOverseerQuarters"
 destination_tile = Vector2(-15, 4)
 
 [node name="WarpPoint4" parent="ActiveObjects" parent_id_path=PackedInt32Array(664758579) index="3" unique_id=922752570 instance=ExtResource("3_xnlce")]
 position = Vector2(176, -64)
-destination_map = "FactoryExit"
+destination_map = "Factory/FactoryExit"
 destination_tile = Vector2(0, 1)

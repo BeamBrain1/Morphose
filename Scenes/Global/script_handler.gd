@@ -57,3 +57,7 @@ func resumeStoredPersistentScript() -> void:
 func resumePersistentScript() -> void:
 	if hasPersistentScript():
 		resumeStoredPersistentScript()
+
+
+func isRunningScript() -> bool:
+	return current_script != null or persistent_script != null

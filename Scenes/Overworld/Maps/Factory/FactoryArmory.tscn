@@ -36,7 +36,7 @@ weight = 1
 
 [node name="WarpPoint" parent="ActiveObjects" unique_id=1169441803 instance=ExtResource("3_gidy4")]
 position = Vector2(224, -16)
-destination_map = "FactorySecurityQuarters"
+destination_map = "Factory/FactorySecurityQuarters"
 destination_tile = Vector2(14, 9)
 
 [node name="BlueprintContainerLaser" parent="ActiveObjects" unique_id=1571225975 instance=ExtResource("4_sn2x7")]

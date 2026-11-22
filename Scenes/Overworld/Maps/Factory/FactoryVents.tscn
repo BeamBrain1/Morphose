@@ -11,8 +11,8 @@ tile_map_data = PackedByteArray("AAABAAEAAAACAAIAAAAAAP//AAAAAAMAAAD/////AAAAAAM
 
 [node name="WarpPoint" parent="ActiveObjects" parent_id_path=PackedInt32Array(664758579) index="0" unique_id=1169441803 instance=ExtResource("3_b5yba")]
 position = Vector2(0, 16)
-destination_map = "FactoryPens"
+destination_map = "Factory/FactoryPens"
 
 [node name="WarpPoint2" parent="ActiveObjects" parent_id_path=PackedInt32Array(664758579) index="1" unique_id=645812356 instance=ExtResource("3_b5yba")]
 position = Vector2(-112, 16)
-destination_map = "FactoryBootstrapRoom"
+destination_map = "Factory/FactoryBootstrapRoom"

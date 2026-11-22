@@ -1,9 +1,13 @@
 extends DialogBox
 
 
-func open():
+func open() -> void:
 	show()
 
 
-func close():
+func close() -> void:
 	hide()
+
+
+func isOpen() -> bool:
+	return visible

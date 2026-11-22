@@ -11,9 +11,9 @@ func _ready() -> void:
 	randomize()
 	loadStartingPartyMembers()
 	if GlobalProgramData.DEBUG_MODE:
-		ActiveSaveData.party.setLocationAndDirection(OverworldPosition.new("FactoryBootstrapRoom", Vector2(-14, 0)))
+		ActiveSaveData.party.setLocationAndDirection(OverworldPosition.new("Factory/FactoryWorkerQuarters", Vector2(15, 7)))
 	else:
-		ActiveSaveData.party.setLocationAndDirection(OverworldPosition.new("FactoryPens", Vector2(0, 0)))
+		ActiveSaveData.party.setLocationAndDirection(OverworldPosition.new("Factory/FactoryPens", Vector2(0, 0)))
 	toOverworld()
 
 
@@ -48,6 +48,7 @@ func toOverworld() -> void:
 	setActiveController("Overworld")
 	active_controller.execute_script.connect($ScriptHandler.assignAndExecuteScript)
 	active_controller.resume_persistent_script.connect($ScriptHandler.resumePersistentScript)
+	active_controller.assignScriptHandler($ScriptHandler)
 	active_controller.loadSavedPartyLocation()
 
 

@@ -14,6 +14,7 @@ signal resume_persistent_script
 
 
 func _ready() -> void:
+	inputHandler().controller = self
 	inputHandler().UI = $OverworldUI
 
 
@@ -63,7 +64,6 @@ func transitionToMap(destination: OverworldPosition) -> void:
 
 
 func startMapTransition() -> void:
-	inputHandler().setControlMode(OverworldInputHandler.CONTROL_MODE.CUTSCENE)
 	current_transitioner = ScreenTransitioner.instantiate()
 	add_child(current_transitioner)
 	await current_transitioner.transitionClose()
@@ -73,7 +73,6 @@ func endMapTransition() -> void:
 	move_child(current_transitioner, -1)	# Draw transitioner last so it covers screen
 	await current_transitioner.transitionOpen()
 	current_transitioner = null
-	inputHandler().setControlMode(OverworldInputHandler.CONTROL_MODE.NAVIGATE)
 
 
 func blueprintCollected(blueprint) -> void:
@@ -114,3 +113,7 @@ func openOverworldMenu() -> void:
 func closeOverworldMenu() -> void:
 	$OverworldUI.closeMenu()
 	inputHandler().setControlMode(OverworldInputHandler.CONTROL_MODE.NAVIGATE)
+
+
+func assignScriptHandler(handler: ScriptHandler) -> void:
+	$OverworldInputHandler.script_handler = handler
