@@ -24,9 +24,9 @@ func attachHandler(handler_in: ScriptHandler) -> void:
 
 
 func execute() -> void:
-	inputHandler().lockPlayerControls()
+	inputHandler().setControlMode(OverworldInputHandler.CONTROL_MODE.CUTSCENE)
 	await body()
-	inputHandler().unlockPlayerControls()
+	inputHandler().setControlMode(OverworldInputHandler.CONTROL_MODE.NAVIGATE)
 	handler.scriptExecutionFinished()
 
 

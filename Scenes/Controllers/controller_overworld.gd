@@ -14,7 +14,7 @@ signal resume_persistent_script
 
 
 func _ready() -> void:
-	$OverworldInputHandler.UI = $OverworldUI
+	inputHandler().UI = $OverworldUI
 
 
 func getCurrentMap() -> OverworldMap:
@@ -31,7 +31,7 @@ func assignOverworldMapAndPartyLocation(map_name: String, party_grid_position: V
 	current_map = load(MAP_DIRECTORY + map_name + ".tscn").instantiate()
 	initializeCurrentMap(map_name, party_grid_position)
 	$OverworldUI.move_to_front()
-	$OverworldInputHandler.party_token = current_map.getPartyToken()
+	inputHandler().party_token = current_map.getPartyToken()
 
 
 func initializeCurrentMap(map_name: String, party_grid_position: Vector2) -> void:
@@ -63,7 +63,7 @@ func transitionToMap(destination: OverworldPosition) -> void:
 
 
 func startMapTransition() -> void:
-	$OverworldInputHandler.lockPlayerControls()
+	inputHandler().setControlMode(OverworldInputHandler.CONTROL_MODE.CUTSCENE)
 	current_transitioner = ScreenTransitioner.instantiate()
 	add_child(current_transitioner)
 	await current_transitioner.transitionClose()
@@ -73,7 +73,7 @@ func endMapTransition() -> void:
 	move_child(current_transitioner, -1)	# Draw transitioner last so it covers screen
 	await current_transitioner.transitionOpen()
 	current_transitioner = null
-	$OverworldInputHandler.unlockPlayerControls()
+	inputHandler().setControlMode(OverworldInputHandler.CONTROL_MODE.NAVIGATE)
 
 
 func blueprintCollected(blueprint) -> void:
@@ -104,3 +104,13 @@ func runMapStartOfActionScriptIfPresent() -> void:
 
 func transitioningFromAnotherMap() -> bool:
 	return current_transitioner != null
+
+
+func openOverworldMenu() -> void:
+	$OverworldUI.openMenu()
+	inputHandler().setControlMode(OverworldInputHandler.CONTROL_MODE.MENU)
+
+
+func closeOverworldMenu() -> void:
+	$OverworldUI.closeMenu()
+	inputHandler().setControlMode(OverworldInputHandler.CONTROL_MODE.NAVIGATE)

@@ -17,5 +17,7 @@ metadata/_custom_type_script = "uid://c6b3kksmaoyke"
 
 [node name="OverworldUI" parent="." unique_id=56757953 instance=ExtResource("2_gokxk")]
 
+[connection signal="request_close_overworld_menu" from="OverworldInputHandler" to="." method="closeOverworldMenu"]
 [connection signal="request_open_char_builder" from="OverworldInputHandler" to="." method="openCharBuilderOutsideModStation"]
+[connection signal="request_open_overworld_menu" from="OverworldInputHandler" to="." method="openOverworldMenu"]
 [connection signal="encounter_activated" from="EncounterHandler" to="." method="switchToBattleController"]

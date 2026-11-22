@@ -18,8 +18,10 @@ texture = ExtResource("5_dkg2f")
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1ycyf"]
 
 [node name="OverworldMenu" type="Panel" unique_id=1936478459]
-offset_right = 112.0
-offset_bottom = 104.0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 128.0
+offset_bottom = 120.0
 theme_override_styles/panel = ExtResource("1_ukmng")
 script = ExtResource("2_ukmng")
 expands_down = false

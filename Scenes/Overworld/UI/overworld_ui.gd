@@ -30,3 +30,11 @@ func advanceDialog() -> void:
 func closeDialog() -> void:
 	$SpokenDialogBox.close()
 	emit_signal("closed_dialog")
+
+
+func openMenu():
+	$OverworldMenu.open()
+
+
+func closeMenu():
+	$OverworldMenu.close()

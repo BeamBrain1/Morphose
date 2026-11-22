@@ -2,8 +2,12 @@
 
 [ext_resource type="Script" uid="uid://br4bwhskmhl6e" path="res://Scenes/Overworld/UI/overworld_ui.gd" id="1_2fpyc"]
 [ext_resource type="PackedScene" uid="uid://bwikwq5mjl4is" path="res://Scenes/Overworld/UI/SpokenDialogBox.tscn" id="2_ted3h"]
+[ext_resource type="PackedScene" uid="uid://dy12ox7dhmimd" path="res://Scenes/Overworld/UI/OverworldMenu.tscn" id="3_qo4x7"]
 
 [node name="OverworldUI" type="Node2D" unique_id=56757953]
 script = ExtResource("1_2fpyc")
 
 [node name="SpokenDialogBox" parent="." unique_id=2062045688 instance=ExtResource("2_ted3h")]
+
+[node name="OverworldMenu" parent="." unique_id=1936478459 instance=ExtResource("3_qo4x7")]
+visible = false
