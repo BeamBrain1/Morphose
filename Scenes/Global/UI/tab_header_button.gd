@@ -5,8 +5,8 @@ extends Button
 @export var TabHeaderDefault: StyleBoxTexture
 @export var TabHeaderSelected: StyleBoxFlat
 
-const COLOR_TEXT_SELECTABLE: Color = Color(1, 1, 1, 1)
-const COLOR_TEXT_UNSELECTABLE: Color = Color(0.666, 0.666, 0.666, 1)
+@export var COLOR_TEXT_SELECTABLE: Color = Color(1, 1, 1, 1)
+@export var COLOR_TEXT_UNSELECTABLE: Color = Color(0.666, 0.666, 0.666, 1)
 
 signal tab_selected
 var tab_name: String
@@ -14,6 +14,7 @@ var tab_name: String
 
 func _ready() -> void:
 	tab_name = text
+	pressed.connect(_on_pressed)
 
 
 func _on_pressed() -> void:

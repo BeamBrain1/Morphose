@@ -107,13 +107,23 @@ func transitioningFromAnotherMap() -> bool:
 
 func openOverworldMenu() -> void:
 	$OverworldUI.openMenu()
-	inputHandler().setControlMode(OverworldInputHandler.CONTROL_MODE.MENU)
 
 
 func closeOverworldMenu() -> void:
 	$OverworldUI.closeMenu()
-	inputHandler().setControlMode(OverworldInputHandler.CONTROL_MODE.NAVIGATE)
 
 
 func assignScriptHandler(handler: ScriptHandler) -> void:
 	$OverworldInputHandler.script_handler = handler
+
+
+func _on_overworld_ui_request_exit_menu() -> void:
+	closeOverworldMenu()
+
+
+func _on_overworld_ui_request_open_morph_screen() -> void:
+	switchToCharBuildController(false)
+
+
+func _on_overworld_ui_request_blueprints() -> void:
+	pass # Replace with function body.

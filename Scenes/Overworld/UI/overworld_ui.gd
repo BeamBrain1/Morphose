@@ -3,7 +3,9 @@ extends Node2D
 
 signal closed_dialog
 
-
+signal request_open_morph_screen
+signal request_exit_menu
+signal request_blueprints
 
 func _ready() -> void:
 	closeDialog()
@@ -43,3 +45,15 @@ func closeMenu() -> void:
 
 func menuIsOpen() -> bool:
 	return $OverworldMenu.isOpen()
+
+
+func _on_overworld_menu_request_exit_menu() -> void:
+	emit_signal("request_exit_menu")
+
+
+func _on_overworld_menu_request_open_morph_screen() -> void:
+	emit_signal("request_open_morph_screen")
+
+
+func _on_overworld_menu_request_blueprints() -> void:
+	emit_signal("request_blueprints")

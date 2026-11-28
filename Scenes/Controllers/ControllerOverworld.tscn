@@ -21,3 +21,6 @@ metadata/_custom_type_script = "uid://c6b3kksmaoyke"
 [connection signal="request_open_char_builder" from="OverworldInputHandler" to="." method="openCharBuilderOutsideModStation"]
 [connection signal="request_open_overworld_menu" from="OverworldInputHandler" to="." method="openOverworldMenu"]
 [connection signal="encounter_activated" from="EncounterHandler" to="." method="switchToBattleController"]
+[connection signal="request_blueprints" from="OverworldUI" to="." method="_on_overworld_ui_request_blueprints"]
+[connection signal="request_exit_menu" from="OverworldUI" to="." method="_on_overworld_ui_request_exit_menu"]
+[connection signal="request_open_morph_screen" from="OverworldUI" to="." method="_on_overworld_ui_request_open_morph_screen"]

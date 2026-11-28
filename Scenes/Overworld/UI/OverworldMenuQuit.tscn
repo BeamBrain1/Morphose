@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://cp4ppyvvh6gpl"]
+
+[ext_resource type="StyleBox" uid="uid://b8aqvyddpey1k" path="res://Graphics/UI/Styleboxes/dialog_box.tres" id="1_s11bk"]
+[ext_resource type="Script" uid="uid://djd6bnsfntn6j" path="res://Scenes/Overworld/UI/overworld_menu_quit.gd" id="2_31lua"]
+[ext_resource type="FontFile" uid="uid://cuewupmjgt640" path="res://Fonts/Morphont Thin.ttf" id="3_eloiw"]
+[ext_resource type="LabelSettings" uid="uid://btdeeu7pj4c44" path="res://Scenes/Global/UI/Configs/LabelDefault8x8.tres" id="3_m48e5"]
+[ext_resource type="FontFile" uid="uid://d3eayc7bji2ar" path="res://Fonts/Morphont.ttf" id="4_m48e5"]
+[ext_resource type="Texture2D" uid="uid://dl7c4cblj7er4" path="res://Graphics/UI/button_default.png" id="5_5l4rd"]
+[ext_resource type="StyleBox" uid="uid://d38l8e77lf4dm" path="res://Graphics/UI/Styleboxes/button_pressed.tres" id="6_rxpym"]
+[ext_resource type="StyleBox" uid="uid://0bxe55yohsmb" path="res://Graphics/UI/Styleboxes/button_hover.tres" id="7_wtggl"]
+[ext_resource type="StyleBox" uid="uid://c17fwtplebg2s" path="res://Graphics/UI/Styleboxes/button_disabled.tres" id="8_lfn6x"]
+
+[sub_resource type="Theme" id="Theme_okx1i"]
+default_font = ExtResource("3_eloiw")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vm5w1"]
+texture = ExtResource("5_5l4rd")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1ycyf"]
+
+[node name="OverworldMenuQuit" type="Panel" unique_id=1936478459]
+offset_right = 112.0
+offset_bottom = 88.0
+theme_override_styles/panel = ExtResource("1_s11bk")
+script = ExtResource("2_31lua")
+metadata/_custom_type_script = "uid://uub1h1pdlop6"
+
+[node name="Text" type="Label" parent="." unique_id=1870995804]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 104.0
+offset_bottom = 56.0
+theme_override_font_sizes/font_size = 8
+text = "Are you sure? Progress will not be saved."
+label_settings = ExtResource("3_m48e5")
+autowrap_mode = 3
+
+[node name="ButtonNo" type="Button" parent="." unique_id=1592648470]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 56.0
+offset_right = 48.0
+offset_bottom = 64.0
+theme = SubResource("Theme_okx1i")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(0.6666667, 0.6666667, 0.6666667, 1)
+theme_override_fonts/font = ExtResource("4_m48e5")
+theme_override_font_sizes/font_size = 8
+theme_override_styles/normal = SubResource("StyleBoxTexture_vm5w1")
+theme_override_styles/pressed = ExtResource("6_rxpym")
+theme_override_styles/hover = ExtResource("7_wtggl")
+theme_override_styles/disabled = ExtResource("8_lfn6x")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_1ycyf")
+text = " NO"
+alignment = 0
+
+[node name="ButtonYes" type="Button" parent="." unique_id=994899655]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 72.0
+offset_right = 48.0
+offset_bottom = 80.0
+theme = SubResource("Theme_okx1i")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(0.6666667, 0.6666667, 0.6666667, 1)
+theme_override_fonts/font = ExtResource("4_m48e5")
+theme_override_font_sizes/font_size = 8
+theme_override_styles/normal = SubResource("StyleBoxTexture_vm5w1")
+theme_override_styles/pressed = ExtResource("6_rxpym")
+theme_override_styles/hover = ExtResource("7_wtggl")
+theme_override_styles/disabled = ExtResource("8_lfn6x")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_1ycyf")
+text = " YES
+"
+alignment = 0
+
+[connection signal="pressed" from="ButtonNo" to="." method="_on_button_no_pressed"]
+[connection signal="pressed" from="ButtonYes" to="." method="_on_button_yes_pressed"]

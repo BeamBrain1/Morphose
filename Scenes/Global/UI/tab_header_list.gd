@@ -1,6 +1,7 @@
 extends Node2D
 
 var tab_header_buttons = []
+@export var deselect_from_submenu: bool = false
 
 signal tab_selected
 
@@ -34,3 +35,8 @@ func selectFirst():
 		push_error("ERROR: Tried to select first from empty tab header list " + name)
 	else:
 		tabSelected(tab_header_buttons[0])
+
+
+func clearAllSelections():
+	for button in tab_header_buttons:
+		button.deselect()

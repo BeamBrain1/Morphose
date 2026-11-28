@@ -24,8 +24,7 @@ func processInput() -> void:
 	else:
 		if getControlMode() == CONTROL_MODE.NAVIGATE:
 			if Input.is_action_just_pressed("pause"):
-				emit_signal("request_open_char_builder")
-				#emit_signal("request_open_overworld_menu")
+				emit_signal("request_open_overworld_menu")
 			elif Input.is_action_pressed("up"):
 				party_token.attemptMoveTo(GlobalProgramData.DIRECTION.UP)
 			elif Input.is_action_pressed("down"):
