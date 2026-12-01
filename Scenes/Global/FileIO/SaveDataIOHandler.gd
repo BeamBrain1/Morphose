@@ -7,11 +7,19 @@ const FILE_EXT = ".dat"
 
 
 func saveFile(slot: int) -> void:
-	pass
+	var save_file = FileAccess.open(getDestinationFileLocation(slot), FileAccess.WRITE)
+	# TODO Data writing goes here
+	save_file.close()
 
 
-func loadFile() -> void:
-	pass
+# Returns true on successful load, false otherwise
+func loadFile(slot: int) -> bool:
+	var destination = getDestinationFileLocation(slot)
+	if not FileAccess.file_exists(destination):
+		push_error("Save file not found: " + destination)
+		return false
+	# TODO Data reading goes here
+	return true
 
 
 func getDestinationFileLocation(slot: int) -> String:
