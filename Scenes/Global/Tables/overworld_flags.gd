@@ -8,6 +8,10 @@ const FLAG_CLEARED_VALUE: int = 0
 var flags: Dictionary = {}	# Keys are strings, values are ints
 
 
+func getKeys():
+	return flags.keys()
+
+
 # Returns flag value for key, or default value if flag not present
 func getFlagIntValue(flag: String) -> int:
 	if not flags.has(flag.to_upper()):

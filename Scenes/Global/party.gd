@@ -83,3 +83,7 @@ func getPartyMemberByName(name_in: String) -> PartyMember:
 		if name_in.matchn(member.name):
 			return member
 	return null
+
+
+func getCurrentPartyMembers() -> Array[PartyMember]:
+	return members
