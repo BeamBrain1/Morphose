@@ -97,5 +97,27 @@ func loadAllPartyMembers(save_file: FileAccess) -> void:
 		loadPartyMember(save_file)
 
 
+#	save_file.store_16(party_member.hp)
+#	save_file.store_16(party_member.tech_points)
+#	save_file.store_8(party_member.attack)
+#	save_file.store_8(party_member.defense)
+#	save_file.store_8(party_member.senses)
+#	save_file.store_8(party_member.speed)
+#	save_file.store_32(party_member.bio_energy)
+#	save_file.store_8(party_member.blueprint_slots)
+#	storeBlueprintList(save_file, party_member.blueprints_attack)
+#	storeBlueprintList(save_file, party_member.blueprints_support)
+#	storeBlueprintList(save_file, party_member.blueprints_passive)
 func loadPartyMember(save_file: FileAccess) -> void:
-	pass # TODO
+	var party_member: PartyMember = ActiveSaveData.getPartyMemberByName(save_file.get_pascal_string())
+	party_member.hp = save_file.get_16()
+	party_member.tech_points = save_file.get_16()
+	party_member.attack = save_file.get_8()
+	party_member.defense = save_file.get_8()
+	party_member.senses = save_file.get_8()
+	party_member.speed = save_file.get_8()
+	party_member.bio_energy = save_file.get_32()
+	party_member.blueprint_slots = save_file.get_8()
+	party_member.blueprints_attack = getBlueprintList(save_file)
+	party_member.blueprints_support = getBlueprintList(save_file)
+	party_member.blueprints_passive = getBlueprintList(save_file)
