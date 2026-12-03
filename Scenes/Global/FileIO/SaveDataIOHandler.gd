@@ -12,9 +12,7 @@ func saveFile(slot: int) -> void:
 	save_file.store_8(ActiveSaveData.party.location.grid_position.x)
 	save_file.store_8(ActiveSaveData.party.location.grid_position.y)
 	save_file.store_8(ActiveSaveData.overworld_danger_level)
-	storeBlueprintList(save_file, ActiveSaveData.party.found_blueprints_attack)
-	storeBlueprintList(save_file, ActiveSaveData.party.found_blueprints_support)
-	storeBlueprintList(save_file, ActiveSaveData.party.found_blueprints_passive)
+	storeBlueprintList(save_file, ActiveSaveData.allCollectedBlueprints())
 	storeOverworldFlags(save_file)
 	storeAllPartyMembers(save_file)
 	save_file.close()
@@ -26,7 +24,18 @@ func loadFile(slot: int) -> bool:
 	if not FileAccess.file_exists(destination):
 		push_error("Save file not found: " + destination)
 		return false
-	# TODO Data reading goes here
+	var save_file = FileAccess.open(getDestinationFileLocation(slot), FileAccess.READ)
+	
+	ActiveSaveData.party.location = OverworldPosition.new(save_file.get_pascal_string(), Vector2i(save_file.get_8(), save_file.get_8()))
+	ActiveSaveData.overworld_danger_level = save_file.get_8()
+	
+	# Found blueprints	
+	ActiveSaveData.clearCollectedBlueprints()
+	for blueprint in getBlueprintList(save_file):
+		ActiveSaveData.collectBlueprint(blueprint)
+	
+	loadAllPartyMembers(save_file)
+	
 	return true
 
 
@@ -41,6 +50,7 @@ func getDestinationFileLocation(slot: int) -> String:
 
 
 func storeAllPartyMembers(save_file: FileAccess) -> void:
+	save_file.store_8(ActiveSaveData.party.getCurrentPartyMembers().size())
 	for member in ActiveSaveData.party.getCurrentPartyMembers():
 		storePartyMember(save_file, member)
 
@@ -58,21 +68,7 @@ func storePartyMember(save_file: FileAccess, party_member: PartyMember) -> void:
 	storeBlueprintList(save_file, party_member.blueprints_attack)
 	storeBlueprintList(save_file, party_member.blueprints_support)
 	storeBlueprintList(save_file, party_member.blueprints_passive)
-	
 
-#var name: String = "[NO DATA]"
-#var hp: int
-#var attack: int
-#var defense: int
-#var senses: int
-#var speed: int
-#var tech_points: int
-
-#var blueprints_attack: Array[BlueprintAttack] = []
-#var blueprints_support: Array[BlueprintSupport] = []
-#var blueprints_passive: Array[BlueprintPassive] = []
-#var bio_energy: int = 0		# Unspent bio-energy
-#var blueprint_slots: int = STARTING_BLUEPRINT_SLOTS
 
 func storeOverworldFlags(save_file: FileAccess) -> void:
 	save_file.store_16(ActiveSaveData.overworld_flags.size())
@@ -86,3 +82,20 @@ func storeBlueprintList(save_file: FileAccess, list) -> void:
 	for blueprint in list:
 		save_file.store_pascal_string(blueprint.base_display_name)
 		save_file.store_8(blueprint.tier)
+
+
+func getBlueprintList(save_file: FileAccess):
+	var result = []
+	for i in range(save_file.get_8()):
+		var blueprint = Blueprint.getBlueprintFromGlobalList(save_file.get_pascal_string(), save_file.get_8())
+		result.append(blueprint)
+	return result
+
+
+func loadAllPartyMembers(save_file: FileAccess) -> void:
+	for i in range(save_file.get_8()):
+		loadPartyMember(save_file)
+
+
+func loadPartyMember(save_file: FileAccess) -> void:
+	pass # TODO

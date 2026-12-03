@@ -13,5 +13,9 @@ static func allCollectedBlueprints() -> Array:
 	return party.allCollectedBlueprints()
 
 
+static func clearCollectedBlueprints() -> void:
+	party.clearCollectedBlueprints()
+
+
 static func getPartyMemberByName(name_in: String) -> PartyMember:
 	return party.getPartyMemberByName(name_in)

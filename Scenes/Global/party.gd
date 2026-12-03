@@ -58,6 +58,12 @@ func allCollectedBlueprints() -> Array:
 	return result
 
 
+func clearCollectedBlueprints() -> void:
+	found_blueprints_attack = []
+	found_blueprints_support = []
+	found_blueprints_passive = []
+
+
 # Award Muta to all current party members
 func awardMuta(muta: int) -> void:
 	for member in members:
