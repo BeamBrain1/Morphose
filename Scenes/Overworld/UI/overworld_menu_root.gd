@@ -35,18 +35,25 @@ func _on_button_blueprints_pressed() -> void:
 	emit_signal("request_blueprints")
 
 
+func closeAllSubmenus() -> void:
+	$OverworldMenuSettings.hide()
+	$OverworldMenuQuit.hide()
+
+
 func openSaveMenu() -> void:
 	pass
 
 
 func openSettingsMenu() -> void:
-	pass
+	closeAllSubmenus()
+	$OverworldMenuSettings.show()
 
 
 func openQuitConfirmation() -> void:
+	closeAllSubmenus()
 	$OverworldMenuQuit.show()
 
 
 func _on_overworld_menu_quit_cancel_quit() -> void:
-	$OverworldMenuQuit.hide()
+	closeAllSubmenus()
 	$Buttons.clearAllSelections()

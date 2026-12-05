@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://cp4ppyvvh6gpl" path="res://Scenes/Overworld/UI/OverworldMenuQuit.tscn" id="9_jngxk"]
 [ext_resource type="Script" uid="uid://hs7l4ko7vljm" path="res://Scenes/Global/UI/tab_header_button.gd" id="10_t44ma"]
 [ext_resource type="StyleBox" uid="uid://bjwyl6qvpokso" path="res://Graphics/UI/Styleboxes/button_default.tres" id="11_t44ma"]
+[ext_resource type="PackedScene" uid="uid://dungfxlxfewbw" path="res://Scenes/Overworld/UI/OverworldMenuSettings.tscn" id="12_ttp4w"]
 
 [sub_resource type="Theme" id="Theme_okx1i"]
 default_font = ExtResource("3_mf1wq")
@@ -181,6 +182,11 @@ script = ExtResource("10_t44ma")
 TabHeaderDefault = ExtResource("11_t44ma")
 TabHeaderSelected = ExtResource("7_kdiet")
 metadata/_custom_type_script = "uid://hs7l4ko7vljm"
+
+[node name="OverworldMenuSettings" parent="." unique_id=1943375761 instance=ExtResource("12_ttp4w")]
+layout_mode = 0
+offset_left = 112.0
+offset_right = 288.0
 
 [node name="OverworldMenuQuit" parent="." unique_id=163198375 instance=ExtResource("9_jngxk")]
 visible = false
