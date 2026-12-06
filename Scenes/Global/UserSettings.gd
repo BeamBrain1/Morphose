@@ -5,10 +5,13 @@ const BUS_VOLUME_MIN: int = 0
 const BUS_VOLUME_MAX: int = 10
 const BUS_VOLUME_DEFAULT: int = 10
 
-var bus_volume_music: int = BUS_VOLUME_DEFAULT
-var bus_volume_sfx: int = BUS_VOLUME_DEFAULT
-var bus_volume_ui: int = BUS_VOLUME_DEFAULT
-var screen_resolution_multiplier: int = getMaxScreenResolutionMultiplier()
+class UserSettingList:
+	var bus_volume_music: int = BUS_VOLUME_DEFAULT
+	var bus_volume_sfx: int = BUS_VOLUME_DEFAULT
+	var bus_volume_ui: int = BUS_VOLUME_DEFAULT
+	var screen_resolution_multiplier: int = UserSettings.getMaxScreenResolutionMultiplier()
+
+var user_settings_active = UserSettingList.new()
 
 const SCREEN_RESOLUTION_MULTIPLIER_MINIMUM: int = 1
 
@@ -20,11 +23,22 @@ func setBusVolume(bus: String, volume: int) -> void:
 
 
 func setBusVolumeMusic(volume: int) -> void:
+	user_settings_active.bus_volume_music = volume
 	setBusVolume("Music", volume)
 
 
+func setBusVolumeSFX(volume: int) -> void:
+	user_settings_active.bus_volume_sfx = volume
+	setBusVolume("SFX", volume)
+
+
+func setBusVolumeUI(volume: int) -> void:
+	user_settings_active.bus_volume_ui = volume
+	setBusVolume("UI", volume)
+
+
 func setScreenResolution(multiplier: int) -> void:
-	screen_resolution_multiplier = multiplier
+	user_settings_active.screen_resolution_multiplier = multiplier
 	DisplayServer.window_set_size(GlobalProgramData.NATIVE_RESOLUTION * maxi(multiplier, SCREEN_RESOLUTION_MULTIPLIER_MINIMUM))
 
 
