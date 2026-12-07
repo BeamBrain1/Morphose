@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://bf1khufx7scc" path="res://Scenes/Global/UI/DialogBox.tscn" id="1_lhtyo"]
 [ext_resource type="LabelSettings" uid="uid://btdeeu7pj4c44" path="res://Scenes/Global/UI/Configs/LabelDefault8x8.tres" id="2_b1plu"]
+[ext_resource type="Script" uid="uid://celf2ue308jf1" path="res://Scenes/Overworld/UI/overworld_menu_settings.gd" id="2_v6yfg"]
 [ext_resource type="FontFile" uid="uid://cuewupmjgt640" path="res://Fonts/Morphont Thin.ttf" id="3_ol78v"]
 [ext_resource type="FontFile" uid="uid://d3eayc7bji2ar" path="res://Fonts/Morphont.ttf" id="4_v6yfg"]
 [ext_resource type="Texture2D" uid="uid://dl7c4cblj7er4" path="res://Graphics/UI/button_default.png" id="5_jmqqn"]
@@ -19,7 +20,8 @@ texture = ExtResource("5_jmqqn")
 
 [node name="OverworldMenuSettings" unique_id=1943375761 instance=ExtResource("1_lhtyo")]
 offset_right = 176.0
-offset_bottom = 112.0
+offset_bottom = 144.0
+script = ExtResource("2_v6yfg")
 
 [node name="Text" type="Label" parent="." index="0" unique_id=72345877]
 layout_mode = 0
@@ -60,15 +62,15 @@ theme_override_styles/pressed = ExtResource("6_s3j2d")
 theme_override_styles/hover = ExtResource("7_6rfch")
 theme_override_styles/disabled = ExtResource("8_ryh77")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_2u3cy")
-text = " SAVE   "
+text = " SAVE    "
 alignment = 0
 
 [node name="ButtonCancel" type="Button" parent="." index="3" unique_id=2088406471]
 layout_mode = 0
-offset_left = 96.0
-offset_top = 96.0
-offset_right = 160.0
-offset_bottom = 104.0
+offset_left = 16.0
+offset_top = 112.0
+offset_right = 80.0
+offset_bottom = 120.0
 theme = SubResource("Theme_ivo5b")
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
@@ -81,5 +83,30 @@ theme_override_styles/pressed = ExtResource("6_s3j2d")
 theme_override_styles/hover = ExtResource("7_6rfch")
 theme_override_styles/disabled = ExtResource("8_ryh77")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_2u3cy")
-text = " CANCEL "
+text = " CANCEL  "
 alignment = 0
+
+[node name="ButtonDefault" type="Button" parent="." index="4" unique_id=1331873877]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 128.0
+offset_right = 80.0
+offset_bottom = 136.0
+theme = SubResource("Theme_ivo5b")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(0.6666667, 0.6666667, 0.6666667, 1)
+theme_override_fonts/font = ExtResource("4_v6yfg")
+theme_override_font_sizes/font_size = 8
+theme_override_styles/normal = SubResource("StyleBoxTexture_ytfjs")
+theme_override_styles/pressed = ExtResource("6_s3j2d")
+theme_override_styles/hover = ExtResource("7_6rfch")
+theme_override_styles/disabled = ExtResource("8_ryh77")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_2u3cy")
+text = " DEFAULT "
+alignment = 0
+
+[connection signal="pressed" from="ButtonSave" to="." method="_on_button_save_pressed"]
+[connection signal="pressed" from="ButtonCancel" to="." method="_on_button_cancel_pressed"]
+[connection signal="pressed" from="ButtonDefault" to="." method="_on_button_default_pressed"]

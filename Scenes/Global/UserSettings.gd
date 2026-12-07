@@ -5,15 +5,26 @@ const BUS_VOLUME_MIN: int = 0
 const BUS_VOLUME_MAX: int = 10
 const BUS_VOLUME_DEFAULT: int = 10
 
-class UserSettingList:
+class UserSettingsList:
 	var bus_volume_music: int = BUS_VOLUME_DEFAULT
 	var bus_volume_sfx: int = BUS_VOLUME_DEFAULT
 	var bus_volume_ui: int = BUS_VOLUME_DEFAULT
-	var screen_resolution_multiplier: int = UserSettings.getMaxScreenResolutionMultiplier()
+	var screen_resolution_multiplier: int = 1
+	
+	func copyTo(other: UserSettingsList) -> void:
+		other.bus_volume_music = bus_volume_music
+		other.bus_volume_sfx = bus_volume_sfx
+		other.bus_volume_ui = bus_volume_ui
+		other.screen_resolution_multiplier = screen_resolution_multiplier
 
-var user_settings_active = UserSettingList.new()
+var user_settings_active = UserSettingsList.new()
+var user_settings_backup = UserSettingsList.new()
 
 const SCREEN_RESOLUTION_MULTIPLIER_MINIMUM: int = 1
+
+
+func _ready() -> void:
+	ConfigFileIOHandler.loadConfig()
 
 
 func setBusVolume(bus: String, volume: int) -> void:
@@ -67,3 +78,24 @@ func resetToDefault() -> void:
 	setBusVolume("SFX", BUS_VOLUME_DEFAULT)
 	setBusVolume("UI", BUS_VOLUME_DEFAULT)
 	setScreenResolution(defaultScreenResolutionMultiplier())
+
+
+func applyCurrentSettings() -> void:
+	DisplayServer.window_set_size(GlobalProgramData.NATIVE_RESOLUTION * maxi(user_settings_active.screen_resolution_multiplier, SCREEN_RESOLUTION_MULTIPLIER_MINIMUM))
+	setBusVolumeMusic(user_settings_active.bus_volume_music)
+	setBusVolumeSFX(user_settings_active.bus_volume_sfx)
+	setBusVolumeUI(user_settings_active.bus_volume_ui)
+
+
+func saveToBackup() -> void:
+	user_settings_active.copyTo(user_settings_backup)
+
+
+func restoreFromBackup() -> void:
+	user_settings_backup.copyTo(user_settings_active)
+	applyCurrentSettings()
+
+
+func saveSettings() -> void:
+	saveToBackup()
+	ConfigFileIOHandler.saveConfig()

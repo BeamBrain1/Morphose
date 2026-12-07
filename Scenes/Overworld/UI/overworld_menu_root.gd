@@ -12,10 +12,13 @@ const COLOR_TEXT_SELECTED: Color = Color(1, 1, 1, 1)
 const COLOR_TEXT_OTHER_THAN_SELECTED: Color = Color(0.666, 0.666, 0.666, 1)
 
 func open() -> void:
+	UserSettings.saveToBackup()
 	show()
 
 
 func close() -> void:
+	UserSettings.restoreFromBackup()	# If user saved new settings save, backup will contain the new settings
+										# Otherwise, restore the old settings
 	hide()
 
 
@@ -54,6 +57,6 @@ func openQuitConfirmation() -> void:
 	$OverworldMenuQuit.show()
 
 
-func _on_overworld_menu_quit_cancel_quit() -> void:
+func closeActiveSubmenu() -> void:
 	closeAllSubmenus()
 	$Buttons.clearAllSelections()

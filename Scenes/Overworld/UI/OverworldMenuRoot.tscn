@@ -200,4 +200,5 @@ offset_right = 224.0
 [connection signal="pressed" from="Buttons/ButtonSave" to="." method="openSaveMenu"]
 [connection signal="pressed" from="Buttons/ButtonSettings" to="." method="openSettingsMenu"]
 [connection signal="pressed" from="Buttons/ButtonQuit" to="." method="openQuitConfirmation"]
-[connection signal="cancel_quit" from="OverworldMenuQuit" to="." method="_on_overworld_menu_quit_cancel_quit"]
+[connection signal="close" from="OverworldMenuSettings" to="." method="closeActiveSubmenu"]
+[connection signal="cancel_quit" from="OverworldMenuQuit" to="." method="closeActiveSubmenu"]
