@@ -9,8 +9,7 @@
 [ext_resource type="StyleBox" uid="uid://d38l8e77lf4dm" path="res://Graphics/UI/Styleboxes/button_pressed.tres" id="6_s3j2d"]
 [ext_resource type="StyleBox" uid="uid://0bxe55yohsmb" path="res://Graphics/UI/Styleboxes/button_hover.tres" id="7_6rfch"]
 [ext_resource type="StyleBox" uid="uid://c17fwtplebg2s" path="res://Graphics/UI/Styleboxes/button_disabled.tres" id="8_ryh77"]
-[ext_resource type="Texture2D" uid="uid://bnulhkp5pul1k" path="res://Graphics/UI/slider_tick.png" id="10_jmqqn"]
-[ext_resource type="Texture2D" uid="uid://ce3puel0monyf" path="res://Graphics/UI/slider_outline.png" id="11_s3j2d"]
+[ext_resource type="Theme" uid="uid://c3utr5ah2jjh4" path="res://Graphics/UI/Styleboxes/slider_theme.tres" id="10_jmqqn"]
 
 [sub_resource type="Theme" id="Theme_ivo5b"]
 default_font = ExtResource("3_ol78v")
@@ -20,35 +19,6 @@ texture = ExtResource("5_jmqqn")
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2u3cy"]
 
-[sub_resource type="ImageTexture" id="ImageTexture_s3j2d"]
-
-[sub_resource type="ImageTexture" id="ImageTexture_6rfch"]
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_v6yfg"]
-texture = ExtResource("10_jmqqn")
-axis_stretch_horizontal = 1
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_s3j2d"]
-texture = ExtResource("10_jmqqn")
-axis_stretch_horizontal = 1
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jmqqn"]
-texture = ExtResource("11_s3j2d")
-texture_margin_left = 1.0
-texture_margin_top = 4.0
-texture_margin_right = 1.0
-texture_margin_bottom = 4.0
-expand_margin_left = 2.0
-expand_margin_right = 1.0
-draw_center = false
-
-[sub_resource type="Theme" id="Theme_v6yfg"]
-HSlider/icons/grabber = SubResource("ImageTexture_s3j2d")
-HSlider/icons/grabber_highlight = SubResource("ImageTexture_6rfch")
-HSlider/styles/grabber_area = SubResource("StyleBoxTexture_v6yfg")
-HSlider/styles/grabber_area_highlight = SubResource("StyleBoxTexture_s3j2d")
-HSlider/styles/slider = SubResource("StyleBoxTexture_jmqqn")
-
 [node name="OverworldMenuSettings" unique_id=1943375761 instance=ExtResource("1_lhtyo")]
 offset_right = 160.0
 offset_bottom = 144.0
@@ -56,6 +26,7 @@ script = ExtResource("2_v6yfg")
 expand_programmatically = false
 
 [node name="ColorRect" type="ColorRect" parent="." index="0" unique_id=614474689]
+visible = false
 layout_mode = 0
 offset_left = 64.0
 offset_top = 8.0
@@ -147,13 +118,37 @@ theme_override_styles/focus = SubResource("StyleBoxEmpty_2u3cy")
 text = " DEFAULT "
 alignment = 0
 
-[node name="HSlider" type="HSlider" parent="." index="6" unique_id=848251427]
+[node name="VolumeSliderMusic" type="HSlider" parent="." index="6" unique_id=848251427]
 layout_mode = 0
 offset_left = 64.0
 offset_top = 24.0
-offset_right = 152.0
+offset_right = 144.0
 offset_bottom = 32.0
-theme = SubResource("Theme_v6yfg")
+theme = ExtResource("10_jmqqn")
+max_value = 10.0
+value = 5.0
+rounded = true
+ticks_position = 3
+
+[node name="VolumeSliderSFX" type="HSlider" parent="." index="7" unique_id=664695908]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 32.0
+offset_right = 144.0
+offset_bottom = 40.0
+theme = ExtResource("10_jmqqn")
+max_value = 10.0
+value = 5.0
+rounded = true
+ticks_position = 3
+
+[node name="VolumeSliderUI" type="HSlider" parent="." index="8" unique_id=426258072]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 40.0
+offset_right = 144.0
+offset_bottom = 48.0
+theme = ExtResource("10_jmqqn")
 max_value = 10.0
 value = 5.0
 rounded = true
@@ -162,3 +157,6 @@ ticks_position = 3
 [connection signal="pressed" from="ButtonSave" to="." method="_on_button_save_pressed"]
 [connection signal="pressed" from="ButtonCancel" to="." method="_on_button_cancel_pressed"]
 [connection signal="pressed" from="ButtonDefault" to="." method="_on_button_default_pressed"]
+[connection signal="drag_ended" from="VolumeSliderMusic" to="." method="_on_volume_slider_music_drag_ended"]
+[connection signal="drag_ended" from="VolumeSliderSFX" to="." method="_on_volume_slider_sfx_drag_ended"]
+[connection signal="drag_ended" from="VolumeSliderUI" to="." method="_on_volume_slider_ui_drag_ended"]

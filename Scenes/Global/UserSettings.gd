@@ -74,9 +74,9 @@ func defaultScreenResolutionMultiplier() -> int:
 
 
 func resetToDefault() -> void:
-	setBusVolume("Music", BUS_VOLUME_DEFAULT)
-	setBusVolume("SFX", BUS_VOLUME_DEFAULT)
-	setBusVolume("UI", BUS_VOLUME_DEFAULT)
+	setBusVolumeMusic(BUS_VOLUME_DEFAULT)
+	setBusVolumeSFX(BUS_VOLUME_DEFAULT)
+	setBusVolumeUI(BUS_VOLUME_DEFAULT)
 	setScreenResolution(defaultScreenResolutionMultiplier())
 
 

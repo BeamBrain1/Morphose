@@ -184,6 +184,7 @@ TabHeaderSelected = ExtResource("7_kdiet")
 metadata/_custom_type_script = "uid://hs7l4ko7vljm"
 
 [node name="OverworldMenuSettings" parent="." unique_id=1943375761 instance=ExtResource("12_ttp4w")]
+visible = false
 layout_mode = 0
 offset_left = 112.0
 offset_right = 288.0
