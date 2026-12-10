@@ -55,9 +55,66 @@ autowrap_mode = 3
 [node name="Label" parent="." index="2" unique_id=233643354]
 visible = false
 
-[node name="ButtonSave" type="Button" parent="." index="3" unique_id=1824876365]
+[node name="VolumeSliderMusic" type="HSlider" parent="." index="3" unique_id=848251427]
 layout_mode = 0
-offset_left = 16.0
+offset_left = 64.0
+offset_top = 24.0
+offset_right = 144.0
+offset_bottom = 32.0
+theme = ExtResource("10_jmqqn")
+max_value = 10.0
+value = 5.0
+rounded = true
+ticks_position = 3
+
+[node name="VolumeSliderSFX" type="HSlider" parent="." index="4" unique_id=664695908]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 32.0
+offset_right = 144.0
+offset_bottom = 40.0
+theme = ExtResource("10_jmqqn")
+max_value = 10.0
+value = 5.0
+rounded = true
+ticks_position = 3
+
+[node name="VolumeSliderUI" type="HSlider" parent="." index="5" unique_id=426258072]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 40.0
+offset_right = 144.0
+offset_bottom = 48.0
+theme = ExtResource("10_jmqqn")
+max_value = 10.0
+value = 5.0
+rounded = true
+ticks_position = 3
+
+[node name="ButtonSetResolution" type="Button" parent="." index="6" unique_id=606301863]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 80.0
+offset_right = 120.0
+offset_bottom = 88.0
+theme = SubResource("Theme_ivo5b")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(0.6666667, 0.6666667, 0.6666667, 1)
+theme_override_fonts/font = ExtResource("4_v6yfg")
+theme_override_font_sizes/font_size = 8
+theme_override_styles/normal = SubResource("StyleBoxTexture_ytfjs")
+theme_override_styles/pressed = ExtResource("6_s3j2d")
+theme_override_styles/hover = ExtResource("7_6rfch")
+theme_override_styles/disabled = ExtResource("8_ryh77")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_2u3cy")
+text = " 0000x0000 "
+alignment = 0
+
+[node name="ButtonSave" type="Button" parent="." index="7" unique_id=1824876365]
+layout_mode = 0
+offset_left = 8.0
 offset_top = 96.0
 offset_right = 80.0
 offset_bottom = 104.0
@@ -73,12 +130,12 @@ theme_override_styles/pressed = ExtResource("6_s3j2d")
 theme_override_styles/hover = ExtResource("7_6rfch")
 theme_override_styles/disabled = ExtResource("8_ryh77")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_2u3cy")
-text = " SAVE    "
+text = " SAVE"
 alignment = 0
 
-[node name="ButtonCancel" type="Button" parent="." index="4" unique_id=2088406471]
+[node name="ButtonCancel" type="Button" parent="." index="8" unique_id=2088406471]
 layout_mode = 0
-offset_left = 16.0
+offset_left = 8.0
 offset_top = 112.0
 offset_right = 80.0
 offset_bottom = 120.0
@@ -97,9 +154,9 @@ theme_override_styles/focus = SubResource("StyleBoxEmpty_2u3cy")
 text = " CANCEL  "
 alignment = 0
 
-[node name="ButtonDefault" type="Button" parent="." index="5" unique_id=1331873877]
+[node name="ButtonDefault" type="Button" parent="." index="9" unique_id=1331873877]
 layout_mode = 0
-offset_left = 16.0
+offset_left = 8.0
 offset_top = 128.0
 offset_right = 80.0
 offset_bottom = 136.0
@@ -118,45 +175,9 @@ theme_override_styles/focus = SubResource("StyleBoxEmpty_2u3cy")
 text = " DEFAULT "
 alignment = 0
 
-[node name="VolumeSliderMusic" type="HSlider" parent="." index="6" unique_id=848251427]
-layout_mode = 0
-offset_left = 64.0
-offset_top = 24.0
-offset_right = 144.0
-offset_bottom = 32.0
-theme = ExtResource("10_jmqqn")
-max_value = 10.0
-value = 5.0
-rounded = true
-ticks_position = 3
-
-[node name="VolumeSliderSFX" type="HSlider" parent="." index="7" unique_id=664695908]
-layout_mode = 0
-offset_left = 64.0
-offset_top = 32.0
-offset_right = 144.0
-offset_bottom = 40.0
-theme = ExtResource("10_jmqqn")
-max_value = 10.0
-value = 5.0
-rounded = true
-ticks_position = 3
-
-[node name="VolumeSliderUI" type="HSlider" parent="." index="8" unique_id=426258072]
-layout_mode = 0
-offset_left = 64.0
-offset_top = 40.0
-offset_right = 144.0
-offset_bottom = 48.0
-theme = ExtResource("10_jmqqn")
-max_value = 10.0
-value = 5.0
-rounded = true
-ticks_position = 3
-
-[connection signal="pressed" from="ButtonSave" to="." method="_on_button_save_pressed"]
-[connection signal="pressed" from="ButtonCancel" to="." method="_on_button_cancel_pressed"]
-[connection signal="pressed" from="ButtonDefault" to="." method="_on_button_default_pressed"]
 [connection signal="drag_ended" from="VolumeSliderMusic" to="." method="_on_volume_slider_music_drag_ended"]
 [connection signal="drag_ended" from="VolumeSliderSFX" to="." method="_on_volume_slider_sfx_drag_ended"]
 [connection signal="drag_ended" from="VolumeSliderUI" to="." method="_on_volume_slider_ui_drag_ended"]
+[connection signal="pressed" from="ButtonSave" to="." method="_on_button_save_pressed"]
+[connection signal="pressed" from="ButtonCancel" to="." method="_on_button_cancel_pressed"]
+[connection signal="pressed" from="ButtonDefault" to="." method="_on_button_default_pressed"]

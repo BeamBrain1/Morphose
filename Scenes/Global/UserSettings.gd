@@ -66,7 +66,7 @@ func getMaxScreenResolutionMultiplier() -> int:
 	var result = SCREEN_RESOLUTION_MULTIPLIER_MINIMUM
 	while (result + 1) * GlobalProgramData.NATIVE_RESOLUTION.x < screen_size.x and (result + 1) * GlobalProgramData.NATIVE_RESOLUTION.y < screen_size.y:
 		result += 1
-	return 10
+	return result
 
 
 func defaultScreenResolutionMultiplier() -> int:

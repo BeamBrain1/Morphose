@@ -49,7 +49,9 @@ func openSaveMenu() -> void:
 
 func openSettingsMenu() -> void:
 	closeAllSubmenus()
+	$OverworldMenuSettings.applyActiveConfigToSelectors()
 	$OverworldMenuSettings.show()
+	
 
 
 func openQuitConfirmation() -> void:

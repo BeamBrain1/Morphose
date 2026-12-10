@@ -27,6 +27,7 @@ func applyActiveConfigToSelectors() -> void:
 	$VolumeSliderMusic.value = UserSettings.user_settings_active.bus_volume_music
 	$VolumeSliderSFX.value = UserSettings.user_settings_active.bus_volume_sfx
 	$VolumeSliderUI.value = UserSettings.user_settings_active.bus_volume_ui
+	setResolutionButtonText()
 
 
 func _on_volume_slider_music_drag_ended(value_changed: bool) -> void:
@@ -42,3 +43,7 @@ func _on_volume_slider_sfx_drag_ended(value_changed: bool) -> void:
 func _on_volume_slider_ui_drag_ended(value_changed: bool) -> void:
 	if value_changed:
 		UserSettings.setBusVolumeUI(int($VolumeSliderUI.value))
+
+
+func setResolutionButtonText() -> void:
+	$ButtonSetResolution.text = " " + str(UserSettings.user_settings_active.screen_resolution_multiplier * GlobalProgramData.NATIVE_RESOLUTION.x) + "x" + str(UserSettings.user_settings_active.screen_resolution_multiplier * GlobalProgramData.NATIVE_RESOLUTION.y)
