@@ -24,26 +24,38 @@ func _on_button_default_pressed() -> void:
 
 
 func applyActiveConfigToSelectors() -> void:
-	$VolumeSliderMusic.value = UserSettings.user_settings_active.bus_volume_music
-	$VolumeSliderSFX.value = UserSettings.user_settings_active.bus_volume_sfx
-	$VolumeSliderUI.value = UserSettings.user_settings_active.bus_volume_ui
+	$Elements/VolumeSliderMusic.value = UserSettings.user_settings_active.bus_volume_music
+	$Elements/VolumeSliderSFX.value = UserSettings.user_settings_active.bus_volume_sfx
+	$Elements/VolumeSliderUI.value = UserSettings.user_settings_active.bus_volume_ui
 	setResolutionButtonText()
 
 
 func _on_volume_slider_music_drag_ended(value_changed: bool) -> void:
 	if value_changed:
-		UserSettings.setBusVolumeMusic(int($VolumeSliderMusic.value))
+		UserSettings.setBusVolumeMusic(int($Elements/VolumeSliderMusic.value))
 
 
 func _on_volume_slider_sfx_drag_ended(value_changed: bool) -> void:
 	if value_changed:
-		UserSettings.setBusVolumeSFX(int($VolumeSliderSFX.value))
+		UserSettings.setBusVolumeSFX(int($Elements/VolumeSliderSFX.value))
 
 
 func _on_volume_slider_ui_drag_ended(value_changed: bool) -> void:
 	if value_changed:
-		UserSettings.setBusVolumeUI(int($VolumeSliderUI.value))
+		UserSettings.setBusVolumeUI(int($Elements/VolumeSliderUI.value))
 
 
 func setResolutionButtonText() -> void:
-	$ButtonSetResolution.text = " " + str(UserSettings.user_settings_active.screen_resolution_multiplier * GlobalProgramData.NATIVE_RESOLUTION.x) + "x" + str(UserSettings.user_settings_active.screen_resolution_multiplier * GlobalProgramData.NATIVE_RESOLUTION.y)
+	$Elements/ButtonSetResolution.text = " " + str(UserSettings.user_settings_active.screen_resolution_multiplier * GlobalProgramData.NATIVE_RESOLUTION.x) + "x" + str(UserSettings.user_settings_active.screen_resolution_multiplier * GlobalProgramData.NATIVE_RESOLUTION.y)
+
+
+func openScreenResolutionSelector() -> void:
+	$Elements.hide()
+	$ScreenResolutionSelector.open()
+
+
+func _on_screen_resolution_selector_select_resolution(multiplier: int) -> void:
+	$Elements.show()
+	$ScreenResolutionSelector.close()
+	UserSettings.setScreenResolution(multiplier)
+	setResolutionButtonText()

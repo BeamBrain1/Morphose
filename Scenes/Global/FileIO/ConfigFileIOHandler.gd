@@ -12,7 +12,7 @@ func saveConfig() -> void:
 	config_file.store_line(nameValueString(OPTION_VOLUME_MUSIC, UserSettings.user_settings_active.bus_volume_music))
 	config_file.store_line(nameValueString(OPTION_VOLUME_SFX, UserSettings.user_settings_active.bus_volume_sfx))
 	config_file.store_line(nameValueString(OPTION_VOLUME_UI, UserSettings.user_settings_active.bus_volume_ui))
-	config_file.store_line(nameValueString(OPTION_RESOLUTION, UserSettings.user_settings_active.bus_volume_ui))
+	config_file.store_line(nameValueString(OPTION_RESOLUTION, UserSettings.user_settings_active.screen_resolution_multiplier))
 	config_file.close()
 
 

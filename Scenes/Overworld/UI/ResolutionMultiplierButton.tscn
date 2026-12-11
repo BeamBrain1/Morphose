@@ -26,5 +26,6 @@ theme_override_styles/focus = SubResource("StyleBoxEmpty_3ke6y")
 text = " 0000x0000"
 alignment = 0
 script = ExtResource("6_ju65e")
+ActiveMultiplierStylebox = ExtResource("4_ot2id")
 
 [connection signal="pressed" from="." to="." method="_on_pressed"]

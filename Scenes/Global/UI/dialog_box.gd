@@ -17,9 +17,9 @@ func displayText(text: String) -> void:
 	setLabelSize()
 
 
-func setSizeAndPosition() -> void:
+func setSizeAndPosition(rows: int = num_rows) -> void:
 	var size_y_old: float = size.y
-	size.y = ROW_HEIGHT_PX * (num_rows + 2)		# 2 additional rows for box edges
+	size.y = ROW_HEIGHT_PX * (rows + 2)		# 2 additional rows for box edges
 	if not expands_down:
 		position.y -= (size.y - size_y_old)
 	setLabelSize()
