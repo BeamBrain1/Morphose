@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://cntd4yhqc33t3"]
+
+[ext_resource type="StyleBox" uid="uid://b8aqvyddpey1k" path="res://Graphics/UI/Styleboxes/dialog_box.tres" id="1_16yuu"]
+[ext_resource type="Script" uid="uid://qc6scqj0pv6f" path="res://Scenes/Overworld/UI/screen_resolution_selector.gd" id="2_16yuu"]
+[ext_resource type="PackedScene" uid="uid://cb5kdq4v2ibvx" path="res://Scenes/Overworld/UI/ResolutionMultiplierButton.tscn" id="3_21ftm"]
+
+[node name="ScreenResolutionSelector" type="Panel" unique_id=819773815]
+offset_right = 104.0
+offset_bottom = 24.0
+theme_override_styles/panel = ExtResource("1_16yuu")
+script = ExtResource("2_16yuu")
+ResolutionMultiplierButton = ExtResource("3_21ftm")
+metadata/_custom_type_script = "uid://uub1h1pdlop6"
