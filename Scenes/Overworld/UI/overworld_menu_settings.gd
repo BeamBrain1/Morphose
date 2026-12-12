@@ -1,6 +1,8 @@
 extends DialogBox
 
 signal close
+signal open_resolution_submenu
+signal close_resolution_submenu
 
 
 func _ready() -> void:
@@ -52,6 +54,7 @@ func setResolutionButtonText() -> void:
 func openScreenResolutionSelector() -> void:
 	$Elements.hide()
 	$ScreenResolutionSelector.open()
+	emit_signal("open_resolution_submenu")
 
 
 func _on_screen_resolution_selector_select_resolution(multiplier: int) -> void:
@@ -59,3 +62,4 @@ func _on_screen_resolution_selector_select_resolution(multiplier: int) -> void:
 	$ScreenResolutionSelector.close()
 	UserSettings.setScreenResolution(multiplier)
 	setResolutionButtonText()
+	emit_signal("close_resolution_submenu")

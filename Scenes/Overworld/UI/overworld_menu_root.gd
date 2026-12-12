@@ -6,6 +6,8 @@ signal request_blueprints
 
 @export var menu_item_selected_stylebox: Resource
 @export var menu_item_other_than_selected_stylebox: Resource
+@export var menu_item_disabled_stylebox: StyleBoxFlat
+
 
 const COLOR_TEXT_DEFAULT: Color = Color(1, 1, 1, 1)
 const COLOR_TEXT_SELECTED: Color = Color(1, 1, 1, 1)
@@ -47,11 +49,28 @@ func openSaveMenu() -> void:
 	pass
 
 
+func openLoadMenu() -> void:
+	pass
+
+
 func openSettingsMenu() -> void:
 	closeAllSubmenus()
 	$OverworldMenuSettings.applyActiveConfigToSelectors()
 	$OverworldMenuSettings.show()
-	
+
+
+func disable() -> void:
+	for button in $Buttons.get_children():
+		button.disabled = true
+		if not button.selected:
+			button.add_theme_stylebox_override("disabled", menu_item_disabled_stylebox)
+
+
+func enable() -> void:
+	for button in $Buttons.get_children():
+		if not button.selected:
+			button.disabled = false
+			button.add_theme_stylebox_override("disabled", menu_item_other_than_selected_stylebox)
 
 
 func openQuitConfirmation() -> void:
