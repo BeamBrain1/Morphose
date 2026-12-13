@@ -21,7 +21,7 @@ func saveFile(slot: int) -> void:
 # Returns true on successful load, false otherwise
 func loadFile(slot: int) -> bool:
 	var destination = getDestinationFileLocation(slot)
-	if not FileAccess.file_exists(destination):
+	if not saveFileExists(slot):
 		push_error("Save file not found: " + destination)
 		return false
 	var save_file = FileAccess.open(getDestinationFileLocation(slot), FileAccess.READ)
@@ -29,7 +29,7 @@ func loadFile(slot: int) -> bool:
 	ActiveSaveData.party.location = OverworldPosition.new(save_file.get_pascal_string(), Vector2i(save_file.get_8(), save_file.get_8()))
 	ActiveSaveData.overworld_danger_level = save_file.get_8()
 	
-	# Found blueprints	
+	# Found blueprints
 	ActiveSaveData.clearCollectedBlueprints()
 	for blueprint in getBlueprintList(save_file):
 		ActiveSaveData.collectBlueprint(blueprint)
@@ -37,6 +37,10 @@ func loadFile(slot: int) -> bool:
 	loadAllPartyMembers(save_file)
 	
 	return true
+
+
+func saveFileExists(slot: int) -> bool:
+	return FileAccess.file_exists(getDestinationFileLocation(slot))
 
 
 func getDestinationFileLocation(slot: int) -> String:
