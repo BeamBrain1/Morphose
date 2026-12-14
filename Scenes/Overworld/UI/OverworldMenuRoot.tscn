@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://cp4ppyvvh6gpl" path="res://Scenes/Overworld/UI/OverworldMenuQuit.tscn" id="9_jngxk"]
 [ext_resource type="Script" uid="uid://hs7l4ko7vljm" path="res://Scenes/Global/UI/tab_header_button.gd" id="10_t44ma"]
 [ext_resource type="StyleBox" uid="uid://bjwyl6qvpokso" path="res://Graphics/UI/Styleboxes/button_default.tres" id="11_t44ma"]
+[ext_resource type="PackedScene" uid="uid://ctvyn2ju7y66o" path="res://Scenes/Overworld/UI/OverworldMenuSave.tscn" id="12_kdiet"]
 [ext_resource type="PackedScene" uid="uid://dungfxlxfewbw" path="res://Scenes/Overworld/UI/OverworldMenuSettings.tscn" id="12_ttp4w"]
 
 [sub_resource type="Theme" id="Theme_okx1i"]
@@ -208,7 +209,13 @@ TabHeaderDefault = ExtResource("11_t44ma")
 TabHeaderSelected = ExtResource("7_kdiet")
 metadata/_custom_type_script = "uid://hs7l4ko7vljm"
 
-[node name="OverworldMenuSettings" parent="." unique_id=1943375761 instance=ExtResource("12_ttp4w")]
+[node name="OverworldMenuSave" parent="." unique_id=1943375761 instance=ExtResource("12_kdiet")]
+visible = false
+layout_mode = 0
+offset_left = 112.0
+offset_right = 240.0
+
+[node name="OverworldMenuSettings" parent="." unique_id=186099960 instance=ExtResource("12_ttp4w")]
 visible = false
 layout_mode = 0
 offset_left = 112.0
@@ -220,13 +227,15 @@ layout_mode = 0
 offset_left = 112.0
 offset_right = 224.0
 
-[connection signal="pressed" from="Buttons/ButtonResume" to="." method="_on_button_resume_pressed"]
-[connection signal="pressed" from="Buttons/ButtonMorph" to="." method="_on_button_morph_pressed"]
-[connection signal="pressed" from="Buttons/ButtonBlueprints" to="." method="_on_button_blueprints_pressed"]
-[connection signal="pressed" from="Buttons/ButtonSave" to="." method="openSaveMenu"]
-[connection signal="pressed" from="Buttons/ButtonLoad" to="." method="openLoadMenu"]
-[connection signal="pressed" from="Buttons/ButtonSettings" to="." method="openSettingsMenu"]
-[connection signal="pressed" from="Buttons/ButtonQuit" to="." method="openQuitConfirmation"]
+[connection signal="tab_selected" from="Buttons/ButtonResume" to="." method="_on_button_resume_tab_selected"]
+[connection signal="tab_selected" from="Buttons/ButtonMorph" to="." method="_on_button_morph_tab_selected"]
+[connection signal="tab_selected" from="Buttons/ButtonBlueprints" to="." method="_on_button_blueprints_tab_selected"]
+[connection signal="tab_selected" from="Buttons/ButtonSave" to="." method="_on_button_save_tab_selected"]
+[connection signal="tab_selected" from="Buttons/ButtonLoad" to="." method="_on_button_load_tab_selected"]
+[connection signal="tab_selected" from="Buttons/ButtonSettings" to="." method="_on_button_settings_tab_selected"]
+[connection signal="tab_selected" from="Buttons/ButtonQuit" to="." method="_on_button_quit_tab_selected"]
+[connection signal="end_save" from="OverworldMenuSave" to="." method="_on_overworld_menu_save_end_save"]
+[connection signal="start_save" from="OverworldMenuSave" to="." method="_on_overworld_menu_save_start_save"]
 [connection signal="close" from="OverworldMenuSettings" to="." method="closeActiveSubmenu"]
 [connection signal="close_resolution_submenu" from="OverworldMenuSettings" to="." method="enable"]
 [connection signal="open_resolution_submenu" from="OverworldMenuSettings" to="." method="disable"]

@@ -12,6 +12,10 @@ func getKeys():
 	return flags.keys()
 
 
+func size():
+	return flags.size()
+
+
 # Returns flag value for key, or default value if flag not present
 func getFlagIntValue(flag: String) -> int:
 	if not flags.has(flag.to_upper()):

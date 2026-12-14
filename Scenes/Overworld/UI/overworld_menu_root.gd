@@ -28,35 +28,10 @@ func isOpen() -> bool:
 	return visible
 
 
-func _on_button_resume_pressed() -> void:
-	emit_signal("request_exit_menu")
-
-
-func _on_button_morph_pressed() -> void:
-	emit_signal("request_open_morph_screen")
-
-
-func _on_button_blueprints_pressed() -> void:
-	emit_signal("request_blueprints")
-
-
 func closeAllSubmenus() -> void:
+	$OverworldMenuSave.hide()
 	$OverworldMenuSettings.hide()
 	$OverworldMenuQuit.hide()
-
-
-func openSaveMenu() -> void:
-	pass
-
-
-func openLoadMenu() -> void:
-	pass
-
-
-func openSettingsMenu() -> void:
-	closeAllSubmenus()
-	$OverworldMenuSettings.applyActiveConfigToSelectors()
-	$OverworldMenuSettings.show()
 
 
 func disable() -> void:
@@ -81,3 +56,43 @@ func openQuitConfirmation() -> void:
 func closeActiveSubmenu() -> void:
 	closeAllSubmenus()
 	$Buttons.clearAllSelections()
+
+
+func _on_overworld_menu_save_start_save() -> void:
+	disable()
+
+
+func _on_overworld_menu_save_end_save() -> void:
+	enable()
+
+
+func _on_button_resume_tab_selected(tab) -> void:
+	emit_signal("request_exit_menu")
+
+
+func _on_button_morph_tab_selected(tab) -> void:
+	emit_signal("request_open_morph_screen")
+
+
+func _on_button_blueprints_tab_selected(tab) -> void:
+	emit_signal("request_blueprints")
+
+
+func _on_button_save_tab_selected(tab) -> void:
+	closeAllSubmenus()
+	$OverworldMenuSave.open()
+
+
+func _on_button_load_tab_selected(tab) -> void:
+	closeAllSubmenus()
+
+
+func _on_button_settings_tab_selected(tab) -> void:
+	closeAllSubmenus()
+	$OverworldMenuSettings.applyActiveConfigToSelectors()
+	$OverworldMenuSettings.show()
+
+
+func _on_button_quit_tab_selected(tab) -> void:
+	closeAllSubmenus()
+	$OverworldMenuQuit.show()
