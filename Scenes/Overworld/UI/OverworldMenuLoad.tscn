@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://0jhsw0b7v7qk"]
+
+[ext_resource type="PackedScene" uid="uid://bf1khufx7scc" path="res://Scenes/Global/UI/DialogBox.tscn" id="1_tvn3k"]
+[ext_resource type="Script" uid="uid://ome3bdtcq0ja" path="res://Scenes/Overworld/UI/overworld_menu_load.gd" id="2_tvn3k"]
+[ext_resource type="PackedScene" uid="uid://bihgbtwbkvetu" path="res://Scenes/Overworld/UI/LoadFileButton.tscn" id="3_tvn3k"]
+
+[node name="OverworldMenuLoad" unique_id=1943375761 instance=ExtResource("1_tvn3k")]
+offset_right = 128.0
+offset_bottom = 104.0
+script = ExtResource("2_tvn3k")
+
+[node name="Slots" type="Node2D" parent="." index="0" unique_id=1041565097]
+
+[node name="SlotAuto" parent="Slots" index="0" unique_id=1441850289 instance=ExtResource("3_tvn3k")]
+offset_left = 32.0
+offset_top = 16.0
+offset_right = 104.0
+offset_bottom = 24.0
+
+[node name="Slot1" parent="Slots" index="1" unique_id=205262242 instance=ExtResource("3_tvn3k")]
+offset_left = 32.0
+offset_top = 40.0
+offset_right = 104.0
+offset_bottom = 48.0
+slot = 1
+
+[node name="Slot2" parent="Slots" index="2" unique_id=485672752 instance=ExtResource("3_tvn3k")]
+offset_left = 32.0
+offset_top = 64.0
+offset_right = 104.0
+offset_bottom = 72.0
+slot = 2
+
+[node name="Slot3" parent="Slots" index="3" unique_id=543480568 instance=ExtResource("3_tvn3k")]
+offset_left = 32.0
+offset_top = 88.0
+offset_right = 104.0
+offset_bottom = 96.0
+slot = 3
+
+[node name="Label" parent="." index="1" unique_id=233643354]
+visible = false

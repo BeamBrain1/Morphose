@@ -30,6 +30,7 @@ func isOpen() -> bool:
 
 func closeAllSubmenus() -> void:
 	$OverworldMenuSave.hide()
+	$OverworldMenuLoad.hide()
 	$OverworldMenuSettings.hide()
 	$OverworldMenuQuit.hide()
 
@@ -85,6 +86,7 @@ func _on_button_save_tab_selected(tab) -> void:
 
 func _on_button_load_tab_selected(tab) -> void:
 	closeAllSubmenus()
+	$OverworldMenuLoad.open()
 
 
 func _on_button_settings_tab_selected(tab) -> void:

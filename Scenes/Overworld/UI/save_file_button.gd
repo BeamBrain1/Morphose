@@ -1,7 +1,7 @@
 class_name SaveFileButton
 extends Button
 
-@export var slot: int = SaveDataIOHandler.AUTOSAVE_SLOT
+@export var slot: int = 1
 
 signal select_slot
 signal start_save
@@ -48,7 +48,7 @@ func _on_save_message_timer_timeout() -> void:
 
 
 func cancelOverwrite() -> void:
-	$ConfirmOverwrite.hide()
+	deselect()
 
 
 func deselect() -> void:

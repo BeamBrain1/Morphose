@@ -14,6 +14,7 @@
 [ext_resource type="StyleBox" uid="uid://bjwyl6qvpokso" path="res://Graphics/UI/Styleboxes/button_default.tres" id="11_t44ma"]
 [ext_resource type="PackedScene" uid="uid://ctvyn2ju7y66o" path="res://Scenes/Overworld/UI/OverworldMenuSave.tscn" id="12_kdiet"]
 [ext_resource type="PackedScene" uid="uid://dungfxlxfewbw" path="res://Scenes/Overworld/UI/OverworldMenuSettings.tscn" id="12_ttp4w"]
+[ext_resource type="PackedScene" uid="uid://0jhsw0b7v7qk" path="res://Scenes/Overworld/UI/OverworldMenuLoad.tscn" id="13_yge4p"]
 
 [sub_resource type="Theme" id="Theme_okx1i"]
 default_font = ExtResource("3_mf1wq")
@@ -210,6 +211,12 @@ TabHeaderSelected = ExtResource("7_kdiet")
 metadata/_custom_type_script = "uid://hs7l4ko7vljm"
 
 [node name="OverworldMenuSave" parent="." unique_id=1943375761 instance=ExtResource("12_kdiet")]
+visible = false
+layout_mode = 0
+offset_left = 112.0
+offset_right = 240.0
+
+[node name="OverworldMenuLoad" parent="." unique_id=81443679 instance=ExtResource("13_yge4p")]
 visible = false
 layout_mode = 0
 offset_left = 112.0
