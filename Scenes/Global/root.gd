@@ -48,6 +48,7 @@ func toOverworld() -> void:
 	setActiveController("Overworld")
 	active_controller.execute_script.connect($ScriptHandler.assignAndExecuteScript)
 	active_controller.resume_persistent_script.connect($ScriptHandler.resumePersistentScript)
+	active_controller.load_slot.connect(loadSaveSlot)
 	active_controller.assignScriptHandler($ScriptHandler)
 	active_controller.loadSavedPartyLocation()
 
@@ -72,3 +73,8 @@ func getControllerOverworldOrNull() -> ControllerOverworld:
 	if active_controller is ControllerOverworld:
 		return active_controller
 	return null
+
+
+func loadSaveSlot(slot: int) -> void:
+	SaveDataIOHandler.loadFile(slot)
+	toOverworld()

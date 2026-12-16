@@ -6,6 +6,7 @@ signal closed_dialog
 signal request_open_morph_screen
 signal request_exit_menu
 signal request_blueprints
+signal load_slot
 
 func _ready() -> void:
 	closeDialog()
@@ -57,3 +58,7 @@ func _on_overworld_menu_request_open_morph_screen() -> void:
 
 func _on_overworld_menu_request_blueprints() -> void:
 	emit_signal("request_blueprints")
+
+
+func _on_overworld_menu_load_slot(slot: int) -> void:
+	emit_signal("load_slot", slot)

@@ -243,6 +243,7 @@ offset_right = 224.0
 [connection signal="tab_selected" from="Buttons/ButtonQuit" to="." method="_on_button_quit_tab_selected"]
 [connection signal="end_save" from="OverworldMenuSave" to="." method="_on_overworld_menu_save_end_save"]
 [connection signal="start_save" from="OverworldMenuSave" to="." method="_on_overworld_menu_save_start_save"]
+[connection signal="start_load" from="OverworldMenuLoad" to="." method="_on_overworld_menu_load_start_load"]
 [connection signal="close" from="OverworldMenuSettings" to="." method="closeActiveSubmenu"]
 [connection signal="close_resolution_submenu" from="OverworldMenuSettings" to="." method="enable"]
 [connection signal="open_resolution_submenu" from="OverworldMenuSettings" to="." method="disable"]

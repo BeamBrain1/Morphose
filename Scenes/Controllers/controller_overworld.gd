@@ -11,6 +11,7 @@ var current_transitioner = null
 # Called to let a script paused (for warp or combat encounter) know that it can now resume execution
 signal execute_script
 signal resume_persistent_script
+signal load_slot
 
 
 func _ready() -> void:
@@ -127,3 +128,7 @@ func _on_overworld_ui_request_open_morph_screen() -> void:
 
 func _on_overworld_ui_request_blueprints() -> void:
 	pass # Replace with function body.
+
+
+func _on_overworld_ui_load_slot(slot: int) -> void:
+	emit_signal("load_slot", slot)

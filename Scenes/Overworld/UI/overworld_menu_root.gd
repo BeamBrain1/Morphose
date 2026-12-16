@@ -3,6 +3,7 @@ extends DialogBox
 signal request_open_morph_screen
 signal request_exit_menu
 signal request_blueprints
+signal load_slot
 
 @export var menu_item_selected_stylebox: Resource
 @export var menu_item_other_than_selected_stylebox: Resource
@@ -87,6 +88,8 @@ func _on_button_save_tab_selected(tab) -> void:
 func _on_button_load_tab_selected(tab) -> void:
 	closeAllSubmenus()
 	$OverworldMenuLoad.open()
+	
+	
 
 
 func _on_button_settings_tab_selected(tab) -> void:
@@ -98,3 +101,7 @@ func _on_button_settings_tab_selected(tab) -> void:
 func _on_button_quit_tab_selected(tab) -> void:
 	closeAllSubmenus()
 	$OverworldMenuQuit.show()
+
+
+func _on_overworld_menu_load_start_load(slot: int) -> void:
+	emit_signal("load_slot", slot)

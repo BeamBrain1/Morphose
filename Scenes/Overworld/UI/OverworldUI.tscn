@@ -12,6 +12,7 @@ script = ExtResource("1_2fpyc")
 [node name="OverworldMenu" parent="." unique_id=1936478459 instance=ExtResource("3_qo4x7")]
 visible = false
 
+[connection signal="load_slot" from="OverworldMenu" to="." method="_on_overworld_menu_load_slot"]
 [connection signal="request_blueprints" from="OverworldMenu" to="." method="_on_overworld_menu_request_blueprints"]
 [connection signal="request_exit_menu" from="OverworldMenu" to="." method="_on_overworld_menu_request_exit_menu"]
 [connection signal="request_open_morph_screen" from="OverworldMenu" to="." method="_on_overworld_menu_request_open_morph_screen"]
