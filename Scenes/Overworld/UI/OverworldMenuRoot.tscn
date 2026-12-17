@@ -234,12 +234,19 @@ layout_mode = 0
 offset_left = 112.0
 offset_right = 224.0
 
+[connection signal="pressed" from="Buttons/ButtonResume" to="Buttons/ButtonResume" method="_on_pressed"]
 [connection signal="tab_selected" from="Buttons/ButtonResume" to="." method="_on_button_resume_tab_selected"]
+[connection signal="pressed" from="Buttons/ButtonMorph" to="Buttons/ButtonMorph" method="_on_pressed"]
 [connection signal="tab_selected" from="Buttons/ButtonMorph" to="." method="_on_button_morph_tab_selected"]
+[connection signal="pressed" from="Buttons/ButtonBlueprints" to="Buttons/ButtonBlueprints" method="_on_pressed"]
 [connection signal="tab_selected" from="Buttons/ButtonBlueprints" to="." method="_on_button_blueprints_tab_selected"]
+[connection signal="pressed" from="Buttons/ButtonSave" to="Buttons/ButtonSave" method="_on_pressed"]
 [connection signal="tab_selected" from="Buttons/ButtonSave" to="." method="_on_button_save_tab_selected"]
+[connection signal="pressed" from="Buttons/ButtonLoad" to="Buttons/ButtonLoad" method="_on_pressed"]
 [connection signal="tab_selected" from="Buttons/ButtonLoad" to="." method="_on_button_load_tab_selected"]
+[connection signal="pressed" from="Buttons/ButtonSettings" to="Buttons/ButtonSettings" method="_on_pressed"]
 [connection signal="tab_selected" from="Buttons/ButtonSettings" to="." method="_on_button_settings_tab_selected"]
+[connection signal="pressed" from="Buttons/ButtonQuit" to="Buttons/ButtonQuit" method="_on_pressed"]
 [connection signal="tab_selected" from="Buttons/ButtonQuit" to="." method="_on_button_quit_tab_selected"]
 [connection signal="end_save" from="OverworldMenuSave" to="." method="_on_overworld_menu_save_end_save"]
 [connection signal="start_save" from="OverworldMenuSave" to="." method="_on_overworld_menu_save_start_save"]

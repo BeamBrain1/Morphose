@@ -27,6 +27,10 @@ func addPartyMember(member_name: String) -> void:
 		collectBlueprint(bp)
 
 
+func addPartyMemberFromSaveData(member: PartyMember) -> void:
+	members.append(member)
+
+
 func removePartyMember(member_name: String) -> void:
 	for member in members:
 		if member.name.matchn(member_name):

@@ -19,3 +19,9 @@ static func clearCollectedBlueprints() -> void:
 
 static func getPartyMemberByName(name_in: String) -> PartyMember:
 	return party.getPartyMemberByName(name_in)
+
+
+static func reset() -> void:
+	party = Party.new()
+	overworld_flags = OverworldFlags.new()
+	clearCollectedBlueprints()

@@ -22,4 +22,4 @@ func selectSlot(selected: LoadFileButton) -> void:
 
 
 func startLoad(slot: int) -> void:
-	emit_signal("start_load")
+	emit_signal("start_load", slot)

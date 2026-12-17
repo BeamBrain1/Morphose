@@ -24,16 +24,19 @@ func loadFile(slot: int) -> bool:
 	if not saveFileExists(slot):
 		push_error("Save file not found: " + destination)
 		return false
+	
+	ActiveSaveData.reset()
+	
 	var save_file = FileAccess.open(getDestinationFileLocation(slot), FileAccess.READ)
 	
 	ActiveSaveData.party.location = OverworldPosition.new(save_file.get_pascal_string(), Vector2i(save_file.get_8(), save_file.get_8()))
 	ActiveSaveData.overworld_danger_level = save_file.get_8()
 	
 	# Found blueprints
-	ActiveSaveData.clearCollectedBlueprints()
 	for blueprint in getBlueprintList(save_file):
 		ActiveSaveData.collectBlueprint(blueprint)
 	
+	loadOverworldFlags(save_file)
 	loadAllPartyMembers(save_file)
 	
 	return true
@@ -96,13 +99,18 @@ func getBlueprintList(save_file: FileAccess):
 	return result
 
 
+func loadOverworldFlags(save_file: FileAccess) -> void:
+	for i in range(save_file.get_16()):
+		ActiveSaveData.overworld_flags.setFlagIntValue(save_file.get_pascal_string(), save_file.get_8())
+
+
 func loadAllPartyMembers(save_file: FileAccess) -> void:
 	for i in range(save_file.get_8()):
 		loadPartyMember(save_file)
 
 
 func loadPartyMember(save_file: FileAccess) -> void:
-	var party_member: PartyMember = ActiveSaveData.getPartyMemberByName(save_file.get_pascal_string())
+	var party_member: PartyMember = PartyMemberTable.getPartyMember(save_file.get_pascal_string())
 	party_member.hp = save_file.get_16()
 	party_member.tech_points = save_file.get_16()
 	party_member.attack = save_file.get_8()
@@ -111,6 +119,17 @@ func loadPartyMember(save_file: FileAccess) -> void:
 	party_member.speed = save_file.get_8()
 	party_member.bio_energy = save_file.get_32()
 	party_member.blueprint_slots = save_file.get_8()
-	party_member.blueprints_attack = getBlueprintList(save_file)
-	party_member.blueprints_support = getBlueprintList(save_file)
-	party_member.blueprints_passive = getBlueprintList(save_file)
+	
+	party_member.blueprints_attack = []
+	for bp in getBlueprintList(save_file):
+		party_member.blueprints_attack.append(bp)
+		
+	party_member.blueprints_support = []
+	for bp in getBlueprintList(save_file):
+		party_member.blueprints_support.append(bp)
+		
+	party_member.blueprints_passive = []
+	for bp in getBlueprintList(save_file):
+		party_member.blueprints_passive.append(bp)
+		
+	ActiveSaveData.party.addPartyMemberFromSaveData(party_member)

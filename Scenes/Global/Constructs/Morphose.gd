@@ -12,9 +12,9 @@ const HP_MINIMUM: int = 10
 const TP_MINIMUM: int = 10
 const STAT_MINIMUM: int = 1
 
-var blueprints_attack: Array[BlueprintAttack] = []
-var blueprints_support: Array[BlueprintSupport] = []
-var blueprints_passive: Array[BlueprintPassive] = []
+var blueprints_attack: Array = []
+var blueprints_support: Array = []
+var blueprints_passive: Array = []
 
 
 const BP_NAME_INDEX: int = 0
