@@ -2,8 +2,11 @@
 
 [ext_resource type="Script" uid="uid://1k5uyh1gfxqi" path="res://Scenes/Global/root.gd" id="1_p2og7"]
 [ext_resource type="PackedScene" uid="uid://dmeyh4c4k5t6j" path="res://Scenes/Global/ScriptHandler.tscn" id="2_q6wvk"]
+[ext_resource type="PackedScene" uid="uid://jtnx2q34iig" path="res://Scenes/Global/UI/Cursor.tscn" id="3_wcl85"]
 
 [node name="Root" type="Node2D" unique_id=1813552161]
 script = ExtResource("1_p2og7")
 
 [node name="ScriptHandler" parent="." unique_id=146872612 instance=ExtResource("2_q6wvk")]
+
+[node name="Cursor" parent="." unique_id=1560198854 instance=ExtResource("3_wcl85")]

@@ -8,6 +8,7 @@ const CONTROLLER_DIRECTORY_AND_PREFIX = "res://Scenes/Controllers/Controller"
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	$ScriptHandler.assignRoot(self)
+	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 	randomize()
 	loadStartingPartyMembers()
 	if GlobalProgramData.DEBUG_MODE:
@@ -28,6 +29,7 @@ func setActiveController(controller: String) -> void:
 	active_controller.switch_to_overworld_controller.connect(toOverworld)
 	if $ScriptHandler.hasCurrentScript():	# If actively running a script, save it between scenes
 		$ScriptHandler.storeCurrentScriptAsPersistent()
+	move_child(active_controller, 0)	# Move active controller behind cursor
 
 
 # won_previous: Did we win a previous battle? Used to determine whether to add a new party member
@@ -49,6 +51,9 @@ func toOverworld() -> void:
 	active_controller.execute_script.connect($ScriptHandler.assignAndExecuteScript)
 	active_controller.resume_persistent_script.connect($ScriptHandler.resumePersistentScript)
 	active_controller.load_slot.connect(loadSaveSlot)
+	active_controller.show_cursor.connect($Cursor.show)
+	active_controller.hide_cursor.connect($Cursor.hide)
+	$Cursor.hide()		# Overworld hides cursor by default
 	active_controller.assignScriptHandler($ScriptHandler)
 	active_controller.loadSavedPartyLocation()
 

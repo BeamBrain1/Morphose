@@ -12,6 +12,8 @@ var current_transitioner = null
 signal execute_script
 signal resume_persistent_script
 signal load_slot
+signal show_cursor
+signal hide_cursor
 
 
 func _ready() -> void:
@@ -108,10 +110,12 @@ func transitioningFromAnotherMap() -> bool:
 
 func openOverworldMenu() -> void:
 	$OverworldUI.openMenu()
+	emit_signal("show_cursor")
 
 
 func closeOverworldMenu() -> void:
 	$OverworldUI.closeMenu()
+	emit_signal("hide_cursor")
 
 
 func assignScriptHandler(handler: ScriptHandler) -> void:

@@ -15,7 +15,6 @@ var tab_name: String
 
 func _ready() -> void:
 	tab_name = text
-	#pressed.connect(_on_pressed)
 
 
 func _on_pressed() -> void:
