@@ -34,3 +34,56 @@ func isStatusEffectBlueprint() -> bool:
 
 func isSupportStatusEffectBlueprint() -> bool:
 	return base_healing == 0
+
+
+func getHelpText() -> String:
+	var result = "TP Cost: " + str(getTechPointCost()) + ". "
+	if multitarget:
+		result += "Hits all allies. "
+	if base_healing != 0:
+		result += "Heal: " + str(base_healing)
+	if can_revive:
+		result += "Revives downed ally. "
+	if self_only:
+		result += "Targets self only. "
+		
+	if regen != 0:
+		result += "Regen: " + str(regen) + ". "
+	if sharpened != 0:
+		result += "Sharpen: " + str(sharpened) + ". "
+	if hardened != 0:
+		result += "Harden: " + str(hardened) + ". "
+	if keen != 0:
+		result += "Keen: " + str(keen) + ". "
+	if energized != 0:
+		result += "Energize: " + str(energized) + ". "
+	if focused != 0:
+		result += "Focus: " + str(focused) + ". "
+	
+	if heal_burning != 0:
+		result += "Heal Burn: " + str(heal_burning) + ". "
+	if heal_tranqed != 0:
+		result += "Heal Tranq: " + str(heal_tranqed) + ". "
+	if heal_acid != 0:
+		result += "Heal Acid: " + str(heal_acid) + ". "
+	if heal_blind != 0:
+		result += "Heal Blind: " + str(heal_blind) + ". "
+	if heal_slimed != 0:
+		result += "Heal Slime: " + str(heal_slimed) + ". "
+	if heal_rage != 0:
+		result += "Heal Rage: " + str(heal_rage) + ". "
+
+	if burning != 0:
+		result += "Burn: " + str(burning) + ". "
+	if tranqed != 0:
+		result += "Tranq: " + str(tranqed) + ". "
+	if acid != 0:
+		result += "Acid: " + str(acid) + ". "
+	if blind != 0:
+		result += "Blind: " + str(blind) + ". "
+	if slimed != 0:
+		result += "Slime: " + str(slimed) + ". "
+	if rage != 0:
+		result += "Rage: " + str(rage) + ". "
+
+	return result

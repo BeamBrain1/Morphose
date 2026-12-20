@@ -224,3 +224,17 @@ func hasAnimation() -> bool:
 
 func animationPath() -> String:
 	return ATTACK_ANIMATION_DIRECTORY + base_display_name + str(tier) + ".tscn"
+
+
+func getHelpText() -> String:
+	return ""	# Override in children
+
+
+func getHelpTextVerbose() -> String:
+	return ""	# Override in children
+
+
+func plusMinusNumber(num_in: int) -> String:
+	if num_in < 0:
+		return str(num_in)
+	return "+" + str(num_in)
