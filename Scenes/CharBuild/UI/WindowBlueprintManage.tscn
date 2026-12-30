@@ -63,7 +63,7 @@ autowrap_mode = 2
 layout_mode = 0
 offset_top = 32.0
 offset_bottom = 192.0
-checks_tp_cost = true
+checks_bio_energy_cost = true
 
 [node name="DialogBlueprintTypeSelect" parent="." unique_id=1155703355 instance=ExtResource("2_28com")]
 offset_left = 264.0

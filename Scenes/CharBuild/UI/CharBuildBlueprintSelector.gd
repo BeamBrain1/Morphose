@@ -13,7 +13,7 @@ var blueprint_list: Array = []
 
 var assigned_party_member: PartyMember
 
-@export var checks_tp_cost: bool
+@export var checks_bio_energy_cost: bool
 @export var SelectBlueprintButton: PackedScene
 signal blueprint_selected
 
@@ -78,14 +78,14 @@ func populateButtonList() -> void:
 	for i in range(start_button_index, end_button_index):
 		var select_blueprint_button = SelectBlueprintButton.instantiate()
 		add_child(select_blueprint_button)
-		select_blueprint_button.blueprint = blueprint_list[i]
-		select_blueprint_button.position = INITIAL_BLUEPRINT_BUTTON_POSITION + Vector2(0, NEXT_BLUEPRINT_Y_OFFSET * (i - BLUEPRINTS_PER_PAGE * current_page))
-		if checks_tp_cost:
-			select_blueprint_button.disabled = blueprint_list[i].getBioEnergyCost() > assigned_party_member.bio_energy or not assigned_party_member.hasAFreeBlueprintSlot()
+		var btn_disabled
+		if checks_bio_energy_cost:
+			btn_disabled = blueprint_list[i].getBioEnergyCost() > assigned_party_member.bio_energy or not assigned_party_member.hasAFreeBlueprintSlot()
 		else:
-			select_blueprint_button.disabled = blueprintOrPredecessorPresentInSavedCharacterData(select_blueprint_button.blueprint) and not at_modification_station
+			btn_disabled = blueprintOrPredecessorPresentInSavedCharacterData(blueprint_list[i]) and not at_modification_station
+		select_blueprint_button.assignBlueprintBuilder(blueprint_list[i], btn_disabled)
+		select_blueprint_button.position = INITIAL_BLUEPRINT_BUTTON_POSITION + Vector2(0, NEXT_BLUEPRINT_Y_OFFSET * (i - BLUEPRINTS_PER_PAGE * current_page))
 		select_blueprint_button.choose_blueprint.connect(blueprintSelected)
-		select_blueprint_button.text = blueprintButtonText(blueprint_list[i])
 
 
 # Is the blueprint or a predecessor present in the assigned party member's active save data?

@@ -1,15 +1,23 @@
 class_name SelectBlueprintButton
-extends Button
+extends ButtonHelpText
 
 var blueprint
 
 signal choose_blueprint
 
 
-func assignBlueprint(blueprint_in, actor_tp: int, check_predecessors: bool = false) -> void:
+func assignBlueprintBattle(blueprint_in, actor_tp: int = 0, check_predecessors: bool = false) -> void:
 	blueprint = blueprint_in
-	text = blueprint.getMenuDisplayName() + "  " + str(blueprint.tp_cost).lpad(3) + " TP "
-	disabled = blueprint_in.tp_cost > actor_tp
+	text = blueprint.getMenuDisplayName() + "  " + str(blueprint.getTechPointCost()).lpad(3) + " TP "
+	disabled = blueprint.getTechPointCost() > actor_tp
+	setHelpText(blueprint.getHelpText())
+
+
+func assignBlueprintBuilder(blueprint_in, disabled_in: bool) -> void:
+	blueprint = blueprint_in
+	text = blueprint.getMenuDisplayName() + "  " + str(blueprint.getBioEnergyCost()).lpad(4) + "M "
+	setHelpText(blueprint.getHelpText())
+	disabled = disabled_in
 
 
 func _on_pressed() -> void:

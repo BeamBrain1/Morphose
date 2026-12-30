@@ -37,6 +37,7 @@ func setActiveController(controller: String) -> void:
 func toCharacterBuildScreen(at_modification_station: bool = true) -> void:
 	setActiveController("BuildCharacter")
 	active_controller.configureAtModificationStation(at_modification_station)
+	$Cursor.show()
 
 
 func toBattleController(enemy_list: Array) -> void:
@@ -44,6 +45,7 @@ func toBattleController(enemy_list: Array) -> void:
 	if $ScriptHandler.hasPersistentScript():
 		active_controller.battle_result.connect($ScriptHandler.setBattleResult)
 	active_controller.initializeBattle(enemy_list)
+	$Cursor.show()
 
 
 func toOverworld() -> void:
@@ -53,9 +55,9 @@ func toOverworld() -> void:
 	active_controller.load_slot.connect(loadSaveSlot)
 	active_controller.show_cursor.connect($Cursor.show)
 	active_controller.hide_cursor.connect($Cursor.hide)
-	$Cursor.hide()		# Overworld hides cursor by default
 	active_controller.assignScriptHandler($ScriptHandler)
 	active_controller.loadSavedPartyLocation()
+	$Cursor.hide()		# Overworld hides cursor by default
 
 
 func loadStartingPartyMembers() -> void:
