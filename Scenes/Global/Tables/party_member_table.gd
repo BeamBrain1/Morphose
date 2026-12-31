@@ -29,7 +29,7 @@ static func buildPartyMembers() -> void:
 		primus.defense = PartyMember.STAT_CAP
 		primus.senses = PartyMember.STAT_CAP
 		primus.speed = PartyMember.STAT_CAP
-		primus.blueprint_slots = PartyMember.MAX_BLUEPRINT_SLOTS
+		primus.blueprint_slots = 8#PartyMember.MAX_BLUEPRINT_SLOTS
 		primus.installBlueprint(Blueprint.getBlueprintFromGlobalList("MegaCrush", 1), true)
 		primus.installBlueprint(Blueprint.getBlueprintFromGlobalList("Claw", 1), true)
 		primus.installBlueprint(Blueprint.getBlueprintFromGlobalList("Horn", 1), true)
@@ -38,6 +38,7 @@ static func buildPartyMembers() -> void:
 		primus.installBlueprint(Blueprint.getBlueprintFromGlobalList("Honey", 1), true)
 		primus.installBlueprint(Blueprint.getBlueprintFromGlobalList("Acid Mist", 3), true)
 		primus.installBlueprint(Blueprint.getBlueprintFromGlobalList("Overclock", 3), true)
+		primus.bio_energy = 99999
 
 	defector = PartyMember.new()
 	defector.name = PartyMember.PARTY_MEMBER_DEFECTOR_NAME

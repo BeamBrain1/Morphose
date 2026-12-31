@@ -20,6 +20,22 @@ var stat_name_map: Dictionary = {
 
 func _ready():
 	$Name.text = stat_name_map[assigned_stat].to_upper()
+	setStatHelpText()
+
+
+func setStatHelpText() -> void:
+	if assigned_stat == Morphose.COMBAT_STAT.HP:
+		$HelpBoxStat.help_text = "A MORPHOSE IS DEFEATED IF THEIR HP REACHES 0."
+	elif assigned_stat == Morphose.COMBAT_STAT.TECH_POINTS:
+		$HelpBoxStat.help_text = "TECH POINTS ARE SPENT TO USE ABILITIES AND REGENERATE EACH TURN."
+	elif assigned_stat == Morphose.COMBAT_STAT.ATTACK:
+		$HelpBoxStat.help_text = "INCREASES ATTACK DAMAGE."
+	elif assigned_stat == Morphose.COMBAT_STAT.DEFENSE:
+		$HelpBoxStat.help_text = "REDUCES INCOMING DAMAGE."
+	elif assigned_stat == Morphose.COMBAT_STAT.SPEED:
+		$HelpBoxStat.help_text = "INCREASES TURN FREQUENCY, EVASION, CRITICAL HIT EVASION, AND ESCAPE CHANCE."
+	elif assigned_stat == Morphose.COMBAT_STAT.SENSES:
+		$HelpBoxStat.help_text = "INCREASES ACCURACY, CRITICAL HIT RATE, EVASION, AND CRITICAL HIT EVASION."
 
 
 func assignPartyMember(party_member_in: PartyMember, at_mod_station_in: bool = true) -> void:
@@ -64,8 +80,10 @@ func canDecreaseStat() -> bool:
 func setFavoredStatIndicator() -> void:
 	if assigned_stat in party_member.discounted_stats:
 		$FavoredStatMarker.show()
+		$HelpBoxStar.help_text = "SPECIALIZED STAT: COSTS LESS MUTA TO INCREASE."
 	else:
 		$FavoredStatMarker.hide()
+		$HelpBoxStar.help_text = ""
 
 
 func _on_button_minus_100_pressed() -> void:

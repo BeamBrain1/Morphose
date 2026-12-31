@@ -15,3 +15,8 @@ func helpTextAssigned() -> bool:
 func _on_mouse_entered() -> void:
 	if helpTextAssigned():
 		get_tree().call_group("help_boxes", "setHelpText", help_text)
+
+
+func _on_mouse_exited() -> void:
+	if helpTextAssigned():
+		get_tree().call_group("help_boxes", "clearHelpTextIfMatching", help_text)

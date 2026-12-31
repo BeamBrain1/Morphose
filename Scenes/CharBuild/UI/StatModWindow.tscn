@@ -9,6 +9,7 @@
 [ext_resource type="StyleBox" uid="uid://d38l8e77lf4dm" path="res://Graphics/UI/Styleboxes/button_pressed.tres" id="5_xbco0"]
 [ext_resource type="StyleBox" uid="uid://0bxe55yohsmb" path="res://Graphics/UI/Styleboxes/button_hover.tres" id="6_lbfpq"]
 [ext_resource type="StyleBox" uid="uid://c17fwtplebg2s" path="res://Graphics/UI/Styleboxes/button_disabled.tres" id="7_uofgo"]
+[ext_resource type="PackedScene" uid="uid://nktu0jnvivww" path="res://Scenes/Global/UI/HelpHoverBox.tscn" id="10_7iinr"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_qpd4h"]
 line_spacing = 0.0
@@ -28,7 +29,6 @@ texture = ExtResource("4_7iinr")
 
 [node name="StatModWindow" type="Node2D" unique_id=578653506]
 script = ExtResource("1_giepi")
-assigned_stat = null
 
 [node name="BG1" type="ColorRect" parent="." unique_id=659261889]
 offset_left = 1.0
@@ -190,6 +190,17 @@ offset_bottom = 48.0
 offset_left = 87.0
 offset_right = 89.0
 offset_bottom = 48.0
+
+[node name="HelpBoxStat" parent="." unique_id=1553769127 instance=ExtResource("10_7iinr")]
+offset_left = 8.0
+offset_right = 88.0
+offset_bottom = 16.0
+help_text = "abc"
+
+[node name="HelpBoxStar" parent="." unique_id=2116707241 instance=ExtResource("10_7iinr")]
+offset_right = 8.0
+offset_bottom = 16.0
+help_text = "star"
 
 [connection signal="pressed" from="ButtonMinus100" to="." method="_on_button_minus_100_pressed"]
 [connection signal="pressed" from="ButtonMinus10" to="." method="_on_button_minus_10_pressed"]

@@ -101,7 +101,7 @@ func resetActiveCharacter(at_mod_station: bool) -> void:
 		if at_mod_station:	# If at mod station, reset all bio energy
 			active_party_member.liquidateBioEnergy()
 		else:				# Otherwise, reset to state when window was opened
-			active_party_member = ActiveSaveData.getPartyMemberByName(active_party_member.name)
+			active_party_member = PartyMember.deepCopy(ActiveSaveData.getPartyMemberByName(active_party_member.name))
 		updateAllDisplays()
 	else:
 		push_error("Tried to reset bio-energy when no party member selected.")

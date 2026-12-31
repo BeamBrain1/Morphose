@@ -53,4 +53,4 @@ func getHelpText() -> String:
 		result += "Slime: " + str(slimed) + ". "
 	if rage != 0:
 		result += "Rage: " + str(rage) + ". "
-	return result
+	return result.to_upper()

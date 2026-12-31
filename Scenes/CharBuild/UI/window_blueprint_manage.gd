@@ -29,6 +29,7 @@ func updateDisplay(party_member: PartyMember = active_party_member, blueprint_ty
 
 func assignAtModStationValue(at_mod_station_value: bool) -> void:
 	$DialogInstalledBlueprints/Selector.assignAtModStationValue(at_mod_station_value)
+	$DialogBlueprintSlots.assignAtModStationValue(at_mod_station_value)
 
 
 func updateAvailableBlueprints(attack: Array[BlueprintAttack], support: Array[BlueprintSupport], passive: Array[BlueprintPassive]) -> void:

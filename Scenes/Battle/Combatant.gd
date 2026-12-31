@@ -492,7 +492,7 @@ func attackAccuracy(blueprint: BlueprintAttack) -> int:
 
 
 func hitEvasion() -> int:
-	return BASE_ACCURACY_AND_EVADE + maxi(1, getStatusEffectAdjustedSpeed())
+	return BASE_ACCURACY_AND_EVADE + maxi(1, getStatusEffectAdjustedSpeed() / 2 + getStatusEffectAdjustedSenses() / 2)
 
 
 # Raw accuracy of an attack, before any defender bonuses apply

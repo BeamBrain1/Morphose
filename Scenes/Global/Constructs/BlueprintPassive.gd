@@ -5,27 +5,28 @@ var value: int = 0		# Used to for situational augmentations by the blueprint.
 
 
 func getHelpText() -> String:
+	var result = ""
 	if special.to_upper() == "ALERT":
-		return plusMinusNumber(value) + " Turn 1 Initiative."
+		result = plusMinusNumber(value) + " Turn 1 Initiative."
 	elif special.to_upper() == "BOOST-AT":
-		return plusMinusNumber(value) + " Attack."
+		result = plusMinusNumber(value) + " Attack."
 	elif special.to_upper() == "BOOST-DF":
-		return plusMinusNumber(value) + " Defense."
+		result = plusMinusNumber(value) + " Defense."
 	elif special.to_upper() == "BOOST-SP":
-		return plusMinusNumber(value) + " Speed."
+		result = plusMinusNumber(value) + " Speed."
 	elif special.to_upper() == "BOOST-SE":
-		return plusMinusNumber(value) + " Senses."
+		result = plusMinusNumber(value) + " Senses."
 	elif special.to_upper() == "BOOST-HP":
-		return plusMinusNumber(value) + " Hit Points."
+		result = plusMinusNumber(value) + " Hit Points."
 	elif special.to_upper() == "BOOST-TP":
-		return plusMinusNumber(value) + " Tech Points."
+		result = plusMinusNumber(value) + " Tech Points."
 	elif special.to_upper() == "HYDROCOAT":
-		return "-" + str(tier * 25) + "% Burn Damage."
+		result = "-" + str(tier * 25) + "% Burn Damage."
 	elif special.to_upper() == "IMMUNITY":
-		return "-" + str(tier) + " stack when taking debuffs."
+		result = "-" + str(tier) + " stack when taking debuffs."
 	elif special.to_upper() == "MOLT":
 		if tier == 1:
-			return str(tier) + " extra chance to shed debuffs per turn."
+			result = str(tier) + " extra chance to shed debuffs per turn."
 		else:
-			return str(tier) + " extra chances to shed debuffs per turn."
-	return ""
+			result = str(tier) + " extra chances to shed debuffs per turn."
+	return result.to_upper()
