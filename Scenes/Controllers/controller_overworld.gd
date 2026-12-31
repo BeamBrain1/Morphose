@@ -7,6 +7,7 @@ var current_map: OverworldMap
 
 @export var ScreenTransitioner: PackedScene
 var current_transitioner = null
+var prepping_encounter: bool = false
 
 # Called to let a script paused (for warp or combat encounter) know that it can now resume execution
 signal execute_script
@@ -136,3 +137,11 @@ func _on_overworld_ui_request_blueprints() -> void:
 
 func _on_overworld_ui_load_slot(slot: int) -> void:
 	emit_signal("load_slot", slot)
+
+
+func doEncounter(encounter) -> void:
+	prepping_encounter = true
+	current_map.stopAllAnimations()
+	$AudioEncounter.play()
+	await $AudioEncounter.finished
+	switchToBattleController(encounter)

@@ -80,6 +80,7 @@ offset_bottom = 48.0
 text = "  SCHOLAR"
 
 [node name="DialogBuildWindow" parent="." unique_id=1943375761 instance=ExtResource("1_q8est")]
+visible = false
 offset_top = 88.0
 offset_right = 80.0
 offset_bottom = 112.0

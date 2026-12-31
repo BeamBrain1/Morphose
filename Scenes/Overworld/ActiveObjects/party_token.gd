@@ -91,3 +91,7 @@ func arriveAtDestination() -> void:
 	if not last_step_scripted:
 		object_at_current_position = stepOnObjectAtCurrentPosition()
 	emit_signal("stepped", not (last_step_scripted or object_at_current_position))
+
+
+func stopAnimation() -> void:
+	stop()

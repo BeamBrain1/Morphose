@@ -22,6 +22,7 @@ func loadPartyMemberList(list: Array[PartyMember]) -> void:
 
 
 func loadPartyMember(party_member: PartyMember) -> void:
+	$DialogBuildWindow.show()
 	$DialogMutaCount.setMutaCount(party_member.bio_energy)
 	$DialogExitScreen/ButtonReset.disabled = false	# Once a party member has been loaded, we can reset their stats
 

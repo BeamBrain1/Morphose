@@ -43,7 +43,7 @@ func processInput() -> void:
 
 
 func getControlMode() -> CONTROL_MODE:
-	if script_handler.isRunningScript() or controller.transitioningFromAnotherMap():
+	if script_handler.isRunningScript() or controller.transitioningFromAnotherMap() or controller.prepping_encounter:
 		return CONTROL_MODE.CUTSCENE
 	elif UI.menuIsOpen():
 		return CONTROL_MODE.MENU

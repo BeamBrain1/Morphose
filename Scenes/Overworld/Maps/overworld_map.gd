@@ -241,3 +241,10 @@ func getNPC(npc_name: String) -> NPC:
 
 func requestScriptExecution(map_script: MapScript) -> void:
 	emit_signal("request_script_execution", map_script)
+
+
+func stopAllAnimations() -> void:
+	getPartyToken().stopAnimation()
+	for obj in $ActiveObjects.get_children():
+		if obj is AnimatedSprite2D:
+			obj.stop()

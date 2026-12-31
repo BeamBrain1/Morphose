@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://qxwgr84rr7wo" path="res://Scenes/Overworld/UI/ScreenTransition.tscn" id="2_i5n7n"]
 [ext_resource type="PackedScene" uid="uid://bm6ar1srre2dh" path="res://Scenes/Overworld/UI/OverworldInputHandler.tscn" id="2_yt1py"]
 [ext_resource type="PackedScene" uid="uid://ctyux4ccg7bof" path="res://Scenes/Overworld/Encounters/EncounterHandler.tscn" id="3_6atlb"]
+[ext_resource type="AudioStream" uid="uid://cdny14nu007g7" path="res://Audio/UI/Encounter.wav" id="6_vtdw4"]
 
 [node name="ControllerOverworld" type="Node2D" unique_id=936877717]
 script = ExtResource("1_b4ioc")
@@ -17,10 +18,14 @@ metadata/_custom_type_script = "uid://c6b3kksmaoyke"
 
 [node name="OverworldUI" parent="." unique_id=56757953 instance=ExtResource("2_gokxk")]
 
+[node name="AudioEncounter" type="AudioStreamPlayer" parent="." unique_id=57235696]
+stream = ExtResource("6_vtdw4")
+bus = &"UI"
+
 [connection signal="request_close_overworld_menu" from="OverworldInputHandler" to="." method="closeOverworldMenu"]
 [connection signal="request_open_char_builder" from="OverworldInputHandler" to="." method="openCharBuilderOutsideModStation"]
 [connection signal="request_open_overworld_menu" from="OverworldInputHandler" to="." method="openOverworldMenu"]
-[connection signal="encounter_activated" from="EncounterHandler" to="." method="switchToBattleController"]
+[connection signal="encounter_activated" from="EncounterHandler" to="." method="doEncounter"]
 [connection signal="load_slot" from="OverworldUI" to="." method="_on_overworld_ui_load_slot"]
 [connection signal="request_blueprints" from="OverworldUI" to="." method="_on_overworld_ui_request_blueprints"]
 [connection signal="request_exit_menu" from="OverworldUI" to="." method="_on_overworld_ui_request_exit_menu"]
