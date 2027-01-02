@@ -2,16 +2,23 @@
 
 [ext_resource type="Script" uid="uid://dr3r8aqh4nvr0" path="res://Scenes/Overworld/Maps/overworld_map.gd" id="1_spnbm"]
 [ext_resource type="PackedScene" uid="uid://bm5l7me1ug7k2" path="res://Scenes/Overworld/ActiveObjects/PartyToken.tscn" id="2_1yhsc"]
+[ext_resource type="Material" uid="uid://dy4j45oek8o1" path="res://Graphics/Shaders/encounter_flash_material.tres" id="4_i6wj0"]
 
 [node name="OverworldMap" type="Node2D" unique_id=1987703735]
+material = ExtResource("4_i6wj0")
 script = ExtResource("1_spnbm")
 
 [node name="TileMapLayersLower" type="Node2D" parent="." unique_id=1840348333]
+use_parent_material = true
 
 [node name="EncounterZones" type="Node2D" parent="." unique_id=778140669]
+use_parent_material = true
 
 [node name="ActiveObjects" type="Node2D" parent="." unique_id=664758579]
+use_parent_material = true
 
 [node name="PartyToken" parent="." unique_id=809970201 instance=ExtResource("2_1yhsc")]
+material = null
 
 [node name="TileMapLayersUpper" type="Node2D" parent="." unique_id=1884149053]
+use_parent_material = true

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bm5l7me1ug7k2"]
 
 [ext_resource type="Texture2D" uid="uid://4u1lg423msa3" path="res://Graphics/OverworldObjects/primus.png" id="1_omnye"]
+[ext_resource type="Material" uid="uid://dy4j45oek8o1" path="res://Graphics/Shaders/encounter_flash_material.tres" id="1_wps38"]
 [ext_resource type="Script" uid="uid://bqa3lxc78xx6r" path="res://Scenes/Overworld/ActiveObjects/party_token.gd" id="2_jvact"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wps38"]
@@ -83,6 +84,8 @@ animations = [{
 }]
 
 [node name="PartyToken" type="AnimatedSprite2D" unique_id=1208596000]
+material = ExtResource("1_wps38")
+use_parent_material = true
 sprite_frames = SubResource("SpriteFrames_vqo64")
 animation = &"down"
 centered = false

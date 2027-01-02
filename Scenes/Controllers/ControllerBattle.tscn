@@ -19,11 +19,14 @@ offset_bottom = 248.0
 color = Color(0, 0, 0, 1)
 
 [node name="PartyStatusDisplay" parent="." unique_id=861670439 instance=ExtResource("6_gpcgo")]
+visible = false
 position = Vector2(0, 160)
 
 [node name="EnemyDisplayGrid" parent="." unique_id=1951764823 instance=ExtResource("8_78gec")]
+visible = false
 
 [node name="BattleActionMenu" parent="." unique_id=1542124744 instance=ExtResource("7_e57gr")]
+visible = false
 position = Vector2(0, 136)
 
 [node name="BattleMessageDisplay" parent="." unique_id=1943375761 instance=ExtResource("5_ivt5q")]

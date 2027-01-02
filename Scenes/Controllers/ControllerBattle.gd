@@ -18,6 +18,8 @@ const PARTY_MEMBER_HIT_SCREEN_SHAKE_NUMBER: int = 2
 const PARTY_MEMBER_HIT_SCREEN_SHAKE_INTERVAL: float = 0.125
 const PARTY_MEMBER_HIT_SCREEN_SHAKE_INITIAL_DIRECTION: Vector2 = Vector2.DOWN
 
+const UI_ELEMENT_POP_IN_DELAY: float = 0.06
+
 signal battle_result
 
 
@@ -66,6 +68,48 @@ func mainLoop():
 		await battleWon()
 	await get_tree().create_timer(1).timeout
 	switchToOverworldController()
+
+
+func initializeBattle(enemy_list: Array) -> void:
+	$BattleMessageDisplay.close()
+	buildPlayerCharacters()
+	buildEnemies(enemy_list)
+	setUpActionButtons()
+	updateCombatantStatusDisplays()
+	await popInUIElements()
+	await showEnemyApproachAlert()
+	mainLoop()
+
+
+func popInUIElements() -> void:
+	emit_signal("hide_cursor")
+	await get_tree().create_timer(UI_ELEMENT_POP_IN_DELAY).timeout
+	$EnemyDisplayGrid.show()
+	await get_tree().create_timer(UI_ELEMENT_POP_IN_DELAY).timeout
+	emit_signal("show_cursor")
+	$BattleActionMenu.show()
+	$PartyStatusDisplay.show()
+
+
+func showEnemyApproachAlert() -> void:
+	for enemy in $EnemyDisplayGrid.getEnemies():
+		$BattleMessageDisplay.pushBattleMessage("Encountered " + enemy.getName() + "!")
+	$BattleMessageDisplay.displayMessages(true, false, false)
+	await $BattleMessageDisplay.end_display
+
+
+func buildPlayerCharacters() -> void:
+	
+	var party_members: Array[PartyCombatant]
+	
+	for party_member in ActiveSaveData.party.members:
+		party_members.append(PartyCombatant.new(party_member))
+
+	$PartyStatusDisplay.assignPartyMemberStatusDisplaysFromList(party_members)
+
+
+func buildEnemies(enemy_list: Array) -> void:
+	$EnemyDisplayGrid.assignEnemyStatusDisplaysFromList(enemy_list)
 
 
 func battleFled() -> void:
@@ -340,29 +384,6 @@ func battleBioEnergyReward() -> int:
 		result += enemy.getBioEnergyReward()
 		
 	return ceili(float(result) / $PartyStatusDisplay.getPlayerCombatants().size())
-
-
-func initializeBattle(enemy_list: Array) -> void:
-	$BattleMessageDisplay.close()
-	buildPlayerCharacters()
-	buildEnemies(enemy_list)
-	setUpActionButtons()
-	updateCombatantStatusDisplays()
-	mainLoop()
-
-
-func buildPlayerCharacters() -> void:
-	
-	var party_members: Array[PartyCombatant]
-	
-	for party_member in ActiveSaveData.party.members:
-		party_members.append(PartyCombatant.new(party_member))
-
-	$PartyStatusDisplay.assignPartyMemberStatusDisplaysFromList(party_members)
-
-
-func buildEnemies(enemy_list: Array) -> void:
-	$EnemyDisplayGrid.assignEnemyStatusDisplaysFromList(enemy_list)
 
 
 func updateCombatantStatusDisplays() -> void:

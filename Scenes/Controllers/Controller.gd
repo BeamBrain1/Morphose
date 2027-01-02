@@ -7,6 +7,9 @@ signal switch_to_battle_controller
 signal switch_to_overworld_controller
 signal switch_to_char_build_controller
 
+signal show_cursor
+signal hide_cursor
+
 func switchToBattleController(enemy_list: Array) -> void:
 	emit_signal("switch_to_battle_controller", enemy_list)
 

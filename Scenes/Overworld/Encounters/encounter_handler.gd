@@ -3,7 +3,7 @@ extends Node2D
 var current_map: OverworldMap
 
 const ENCOUNTER_RATE: int = 10
-const ENCOUNTER_THRESHOLD: int = 100
+const ENCOUNTER_THRESHOLD: int = 10
 
 signal encounter_activated
 

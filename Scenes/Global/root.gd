@@ -29,6 +29,8 @@ func setActiveController(controller: String) -> void:
 	active_controller.switch_to_overworld_controller.connect(toOverworld)
 	if $ScriptHandler.hasCurrentScript():	# If actively running a script, save it between scenes
 		$ScriptHandler.storeCurrentScriptAsPersistent()
+	active_controller.show_cursor.connect($Cursor.show)
+	active_controller.hide_cursor.connect($Cursor.hide)
 	move_child(active_controller, 0)	# Move active controller behind cursor
 
 
@@ -45,7 +47,6 @@ func toBattleController(enemy_list: Array) -> void:
 	if $ScriptHandler.hasPersistentScript():
 		active_controller.battle_result.connect($ScriptHandler.setBattleResult)
 	active_controller.initializeBattle(enemy_list)
-	$Cursor.show()
 
 
 func toOverworld() -> void:
@@ -53,8 +54,6 @@ func toOverworld() -> void:
 	active_controller.execute_script.connect($ScriptHandler.assignAndExecuteScript)
 	active_controller.resume_persistent_script.connect($ScriptHandler.resumePersistentScript)
 	active_controller.load_slot.connect(loadSaveSlot)
-	active_controller.show_cursor.connect($Cursor.show)
-	active_controller.hide_cursor.connect($Cursor.hide)
 	active_controller.assignScriptHandler($ScriptHandler)
 	active_controller.loadSavedPartyLocation()
 	$Cursor.hide()		# Overworld hides cursor by default

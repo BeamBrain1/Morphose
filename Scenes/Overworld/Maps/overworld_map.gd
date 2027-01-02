@@ -4,6 +4,9 @@ extends Node2D
 const TILE_SIZE: int = 16
 const ACTIVE_OBJECT_DIRECTORY = "res://Scenes/Overworld/ActiveObjects/"
 
+const ENCOUNTER_FLASH_TIME: float = 0.125
+const NUM_ENCOUNTER_FLASHES: int = 2
+
 var map_name: String
 
 signal party_stepped
@@ -248,3 +251,13 @@ func stopAllAnimations() -> void:
 	for obj in $ActiveObjects.get_children():
 		if obj is AnimatedSprite2D:
 			obj.stop()
+
+
+func encounterFlash() -> void:
+	stopAllAnimations()
+	
+	for i in range(NUM_ENCOUNTER_FLASHES):
+		material.set_shader_parameter("encounter_flash", true)
+		await get_tree().create_timer(ENCOUNTER_FLASH_TIME).timeout
+		material.set_shader_parameter("encounter_flash", false)
+		await get_tree().create_timer(ENCOUNTER_FLASH_TIME).timeout

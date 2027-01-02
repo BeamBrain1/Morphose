@@ -192,6 +192,13 @@ func getCombatantDisplay(enemy) -> EnemyDisplay:
 	return null
 
 
-func eatEnemies():
+func eatEnemies() -> void:
 	for enemy in enemy_status_displays:
 		await enemy.getEaten()
+
+
+func getEnemies() -> Array[EnemyCombatant]:
+	var results: Array[EnemyCombatant] = []
+	for display in enemy_status_displays:
+		results.append(display.enemy)
+	return results

@@ -9,12 +9,12 @@ var current_map: OverworldMap
 var current_transitioner = null
 var prepping_encounter: bool = false
 
+const START_ENCOUNTER_DELAY: float = 0.25
+
 # Called to let a script paused (for warp or combat encounter) know that it can now resume execution
 signal execute_script
 signal resume_persistent_script
 signal load_slot
-signal show_cursor
-signal hide_cursor
 
 
 func _ready() -> void:
@@ -141,7 +141,8 @@ func _on_overworld_ui_load_slot(slot: int) -> void:
 
 func doEncounter(encounter) -> void:
 	prepping_encounter = true
-	current_map.stopAllAnimations()
+	current_map.encounterFlash()
 	$AudioEncounter.play()
 	await $AudioEncounter.finished
+	await get_tree().create_timer(START_ENCOUNTER_DELAY).timeout
 	switchToBattleController(encounter)

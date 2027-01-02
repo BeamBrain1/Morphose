@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dy4j45oek8o1"]
+
+[ext_resource type="Shader" uid="uid://vmkq2njvuk64" path="res://Graphics/Shaders/EncounterFlash.gdshader" id="1_tlbej"]
+
+[resource]
+resource_local_to_scene = true
+shader = ExtResource("1_tlbej")
+shader_parameter/encounter_flash = false
